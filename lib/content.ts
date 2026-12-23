@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { Marked, Renderer } from "marked";
-import { iconSvg, topicIcon } from "./icons.ts";
+import { iconSvg, topicIcon, type IconName } from "./icons.ts";
 import { langOf, locales, type Lang } from "./i18n.ts";
 import { photoAttrs, photosOf } from "./photos.ts";
 import { slugify } from "./text.ts";
@@ -50,15 +50,26 @@ function files(dir: string): string[] {
     e.isDirectory() ? files(path.join(dir, e.name)) : e.name.endsWith(".md") ? [path.join(dir, e.name)] : []);
 }
 
+const urlOf = (file: string) => "/" + path.relative(ROOT, file).replace(/\\/g, "/").replace(/(\/index)?\.md$/, "");
+const sections = (markdown: string) => [...markdown.matchAll(/^## (.+)$/gm)].map((m) => m[1]);
+/** A translation with the same sections as its original takes the original's icons. */
+function headingIcons(markdown: string, translationOf?: string): IconName[] {
+  const own = sections(markdown);
+  const original = translationOf && files(ROOT).find((f) => urlOf(f) === translationOf);
+  const source = original ? sections(matter(fs.readFileSync(original, "utf8")).content) : own;
+  return (source.length === own.length ? source : own).map(topicIcon);
+}
+
 function load(file: string): Page {
   const { data, content } = matter(fs.readFileSync(file, "utf8"));
   const toc: Page["toc"] = [];
+  const icons = headingIcons(content, data.translationOf);
   const marked = new Marked({
     renderer: {
       heading({ tokens, depth, text }) {
         const id = slugify(text);
+        const icon = depth === 2 ? `<span class="icon-tile">${iconSvg(icons[toc.length], 22)}</span>` : "";
         if (depth === 2) toc.push({ id, text });
-        const icon = depth === 2 ? `<span class="icon-tile">${iconSvg(topicIcon(text), 22)}</span>` : "";
         return `<h${depth} id="${id}">${icon}${icon ? "<span>" : ""}${this.parser.parseInline(tokens)}${icon ? "</span>" : ""}</h${depth}>\n`;
       },
       // Numbered lists become steps. Lists where every item opens with a bold phrase become cards.
@@ -75,7 +86,7 @@ function load(file: string): Page {
       },
     },
   });
-  const url = "/" + path.relative(ROOT, file).replace(/\\/g, "/").replace(/(\/index)?\.md$/, "");
+  const url = urlOf(file);
   const html = withPhoto(marked.parse(content, { async: false }), { path: url, translationOf: data.translationOf });
   return {
     order: 50, faqs: [], related: [], sources: [], label: data.h1, published: "2026-12-23", updated: "2026-12-23", type: "page",
@@ -111,7 +122,7 @@ export function crumbs(page: Page): { label: string; path: string }[] {
   if (page.path === home) return [];
   const out = [{ label: page.label, path: page.path }];
   let cur = page;
-  while (cur.parent) {
+  while (cur.parent && cur.parent !== home) {
     const up = getPage(cur.parent);
     if (!up) throw new Error(`${cur.path}: unknown parent ${cur.parent}`);
     out.unshift({ label: up.label, path: up.path });

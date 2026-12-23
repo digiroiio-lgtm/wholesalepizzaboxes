@@ -1,14 +1,14 @@
 ---
 type: guide
-order: 4
-parent: /es
+order: 9
+parent: /es/guias
 translationOf: /guides/pizza-box-cost
 label: "Precio por caja"
 title: "¿Cuánto Cuesta una Caja para Pizza al por Mayor?"
 h1: "¿Cuánto cuesta una caja para pizza al por mayor?"
 description: "Precios de cajas para pizza de 12 y 16 pulgadas en EE. UU. en diciembre de 2026, ejemplo de costo por contenedor y cinco formas de pagar menos."
 answer: "En diciembre de 2026, las tiendas en línea de EE. UU. vendían la caja de 12 pulgadas entre $0.34 y $0.82, y la de 16 entre $0.40 y más de $1.00, por paquete. En un contenedor importado, el flete marítimo suma entre 3 y 9 centavos por caja, más arancel y gastos locales."
-related: [/es/cajas-para-pizza, /es/importar-cajas-para-pizza, /landed-cost-calculator]
+related: [/es/cajas-para-pizza, /es/guias/importar-cajas-para-pizza, /es/calculadora-de-costos]
 sources:
   - label: "WebstaurantStore: caja blanca de 12 pulgadas"
     url: "https://argo.webstaurantstore.com/choice-12-x-12-x-2-white-corrugated-plain-pizza-box-bulk-pack-bundle/245CPB12150WBULK.html"
@@ -51,4 +51,4 @@ Cajas de 16 pulgadas en flauta B, de El Pireo (Grecia) a Newark. El precio de f�
 - Almacenaje de un contenedor que se usa en varios meses
 - Un arancel nuevo después de hacer el pedido
 
-La [calculadora de costos](/landed-cost-calculator) (en inglés) compara cinco puertos con sus propios números.
+La [calculadora de costos](/es/calculadora-de-costos) compara cinco puertos con sus propios números.

@@ -5,7 +5,7 @@ parent: /pizza-boxes
 label: Pizza boxes from Türkiye
 title: "Pizza Boxes From Turkey: Freight, Duty & Transit to US"
 h1: "Pizza boxes made in Türkiye for the US market"
-description: "Importing pizza boxes from Turkey: the 12.5% US duty, the open antidumping case, freight near $3,500 per 40 ft and transit of 17 to 43 days."
+description: "Importing pizza boxes from Turkey: the 12.5% US duty, the open antidumping case, freight near $3,500 per 40 ft and transit of 17 to 41 days."
 answer: "Türkiye is a major corrugated producer, but its pizza boxes are in an open US antidumping and subsidy case. Today they carry a 12.5% tariff. Extra duties could begin with decisions due February 26 and March 9, 2027, so we suggest an EU origin for new pizza box programs until rates are known."
 related: [/guides/pizza-box-antidumping-case, /guides/importing-pizza-boxes-to-the-us, /compare/turkey-vs-china-pizza-boxes, /landed-cost-calculator, /sourcing/europe]
 sources:

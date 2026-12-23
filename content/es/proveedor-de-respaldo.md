@@ -1,7 +1,7 @@
 ---
 type: service
-order: 8
-parent: /es
+order: 32
+parent: /es/puertos
 translationOf: /backup-pizza-box-supplier
 label: "Proveedor de respaldo"
 title: "Proveedor de Respaldo de Cajas para Pizza en NY y NJ"

@@ -7,7 +7,7 @@ title: "Cajas para Pizza al por Mayor en Estados Unidos"
 h1: "Cajas para pizza al por mayor, por contenedor"
 description: "Cajas para pizza hechas en Europa y Turquía para cadenas y distribuidores de EE. UU. Entrega por contenedor en Nueva York y Florida, o por tarima."
 answer: "Suministramos cajas de cartón corrugado para pizza a cadenas, mayoristas y distribuidores de Estados Unidos. Llegan por contenedor a Nueva York/Nueva Jersey o Florida, o se entregan por tarima desde un almacén en Nueva Jersey."
-children: [/es/cajas-para-pizza, /es/medidas-de-cajas-para-pizza, /es/cajas-para-pizza-personalizadas, /es/precio-de-cajas-para-pizza, /es/proveedor-de-cajas-para-pizza, /es/importar-cajas-para-pizza, /es/inventario-nueva-jersey, /es/proveedor-de-respaldo, /es/puerto-de-miami]
+children: [/es/cajas-para-pizza, /es/medidas-de-cajas-para-pizza, /es/cajas-de-carton, /es/proveedor-de-cajas-para-pizza, /es/programa-de-suministro, /es/inventario-nueva-jersey, /es/proveedor-de-respaldo, /es/puertos, /es/origen/europa, /es/clientes, /es/comparar, /es/guias]
 faqs:
   - q: "¿Dónde se fabrican las cajas?"
     a: "En plantas de cartón corrugado de la Unión Europea y Turquía. La cotización indica el país de origen, porque de él depende el arancel de EE. UU. Para programas nuevos sugerimos un origen europeo mientras siga abierto el caso antidumping contra las cajas turcas."
@@ -29,7 +29,7 @@ El número de cajas decide cuánto flete paga cada una. En un contenedor de 40 p
 
 ## El origen importa en 2027
 
-Las cajas de Turquía, China y Malasia están en una investigación antidumping de EE. UU. Las primeras decisiones se esperan a partir del 26 de febrero de 2027. Las cajas hechas en la Unión Europea no forman parte del caso. Lo explicamos en la [guía de importación](/es/importar-cajas-para-pizza).
+Las cajas de Turquía, China y Malasia están en una investigación antidumping de EE. UU. Las primeras decisiones se esperan a partir del 26 de febrero de 2027. Las cajas hechas en la Unión Europea no forman parte del caso. Lo explicamos en la [guía de importación](/es/guias/importar-cajas-para-pizza).
 
 ## Pruebe antes de comprar
 

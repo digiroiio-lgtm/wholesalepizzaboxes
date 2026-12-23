@@ -12,6 +12,8 @@ import { actions, site } from "@/lib/site";
 
 const date = (d: string, lang: Lang) => new Date(d + "T00:00:00Z").toLocaleDateString(locales[lang].htmlLang, { dateStyle: "long", timeZone: "UTC" });
 
+const guidesNote: Record<Lang, string> = { en: "/about#how-our-guides-are-written", es: "/es/nosotros#como-escribimos-las-guias" };
+
 /** One Markdown page, in its own language. */
 export function ContentPage({ page }: { page: Page }) {
   const t = translate(page.lang);
@@ -19,8 +21,9 @@ export function ContentPage({ page }: { page: Page }) {
   const kids = childrenOf(page);
   const trail = crumbs(page);
   const next = readNext(page);
-  const size = Number(page.path.match(/^\/sizes\/(\d+)-inch$/)?.[1]) || undefined;
-  const Cards = page.path === "/guides" || page.path === "/compare" ? PageList : PhotoCards;
+  const original = page.translationOf ?? page.path;
+  const size = Number(original.match(/^\/sizes\/(\d+)-inch$/)?.[1]) || undefined;
+  const Cards = original === "/guides" || original === "/compare" ? PageList : PhotoCards;
 
   return (
     <>
@@ -29,17 +32,17 @@ export function ContentPage({ page }: { page: Page }) {
         {(page.cta || page.path === locales[page.lang].home || page.type === "product" || page.type === "service") && (
           <div className="mt-6 flex flex-wrap gap-3">
             {page.cta?.href.endsWith(".xlsx") ? <a href={page.cta.href} download className="btn btn-red">{page.cta.label}</a> : <Link href={page.cta?.href ?? quote} className="btn btn-red">{page.cta?.label ?? t("Request a quote")}</Link>}
-            <Link href={size ? `/request-samples?size=${size}%20inch` : samples} className="btn btn-line">{t("Request samples")}</Link>
+            <Link href={size ? `${samples}?size=${size}%20inch` : samples} className="btn btn-line">{t("Request samples")}</Link>
           </div>
         )}
-        <p className="mt-6 text-sm text-soft">{t("Updated")} <time dateTime={page.updated}>{date(page.updated, page.lang)}</time>{page.type === "guide" && page.lang === "en" && <> {t("by")} <Link href="/about#how-our-guides-are-written" className="underline">{site.name}</Link></>}</p>
+        <p className="mt-6 text-sm text-soft">{t("Updated")} <time dateTime={page.updated}>{date(page.updated, page.lang)}</time>{page.type === "guide" && <> {t("by")} <Link href={guidesNote[page.lang]} className="underline">{site.name}</Link></>}</p>
       </PageHero>
 
       {page.html && (
         <Wrap className="grid gap-10 py-12 lg:grid-cols-[1fr_15rem] lg:gap-16">
           <div className="min-w-0">
-            {(size || page.path === "/sizes") && <SizeScale current={size} />}
-            {page.path === "/guides/pizza-box-price-index" && <PriceLine html={page.html} />}
+            {(size || original === "/sizes") && <SizeScale current={size} lang={page.lang} />}
+            {original === "/guides/pizza-box-price-index" && <PriceLine html={page.html} lang={page.lang} />}
             <article className="prose" dangerouslySetInnerHTML={{ __html: page.html }} />
           </div>
           {page.toc.length > 2 && (
@@ -57,7 +60,7 @@ export function ContentPage({ page }: { page: Page }) {
 
       {kids.length > 0 && (
         <Wrap className="py-12">
-          <h2 className="mb-7 text-3xl font-extrabold">{page.path === "/guides" ? "All guides" : page.lang === "en" ? `Explore ${page.label.toLowerCase().replace("us ports", "US ports")}` : t("Explore")}</h2>
+          <h2 className="mb-7 text-3xl font-extrabold">{original === "/guides" ? t("All guides") : page.lang === "en" ? `Explore ${page.label.toLowerCase().replace("us ports", "US ports")}` : t("Explore")}</h2>
           <Cards pages={kids} />
         </Wrap>
       )}

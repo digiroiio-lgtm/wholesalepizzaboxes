@@ -23,12 +23,14 @@ export const nav: Record<Lang, Link[]> = { en: [
 ], es: [
   { label: "Cajas para pizza", href: "/es/cajas-para-pizza" },
   { label: "Medidas", href: "/es/medidas-de-cajas-para-pizza" },
-  { label: "Precios", href: "/es/precio-de-cajas-para-pizza" },
-  { label: "Importación", href: "/es/importar-cajas-para-pizza" },
+  { label: "Otras cajas", href: "/es/cajas-de-carton" },
+  { label: "Puertos", href: "/es/puertos" },
   { label: "Muestras", href: "/es/solicitar-muestras" },
+  { label: "Guías", href: "/es/guias" },
+  { label: "Calculadora", href: "/es/calculadora-de-costos" },
 ] };
 /** Extra links shown only in the mobile menu. */
-export const mobileExtra: Record<Lang, Link[]> = { en: [{ label: "FAQ", href: "/faq" }, { label: "Contact", href: "/contact" }], es: [{ label: "Proveedor para licitaciones", href: "/es/proveedor-de-cajas-para-pizza" }] };
+export const mobileExtra: Record<Lang, Link[]> = { en: [{ label: "FAQ", href: "/faq" }, { label: "Contact", href: "/contact" }], es: [{ label: "Preguntas frecuentes", href: "/es/preguntas-frecuentes" }, { label: "Contacto", href: "/es/contacto" }] };
 export const actions: Record<Lang, { quote: string; samples: string; privacy: string }> = {
   en: { quote: "/get-quote", samples: "/request-samples", privacy: "/privacy" },
   es: { quote: "/es/solicitar-cotizacion", samples: "/es/solicitar-muestras", privacy: "/es/privacidad" },
@@ -46,8 +48,13 @@ export const footer: Record<Lang, Column[]> = { en: [
     ["Buying guides", "/guides"], ["Box sizes", "/sizes"], ["Antidumping case", "/guides/pizza-box-antidumping-case"], ["RFP template", "/guides/pizza-box-rfp-template"], ["Comparisons", "/compare"], ["Who we supply", "/industries"], ["FAQ", "/faq"] ] },
   { heading: "Company", links: [["About", "/about"], ["Contact", "/contact"], ["Request a quote", "/get-quote"], ["Request samples", "/request-samples"], ["Privacy", "/privacy"]] },
 ], es: [
-  { heading: "Productos", links: [["Cajas para pizza", "/es/cajas-para-pizza"], ["Cajas personalizadas", "/es/cajas-para-pizza-personalizadas"], ["Medidas", "/es/medidas-de-cajas-para-pizza"]] },
-  { heading: "Suministro", links: [["Proveedor para licitaciones", "/es/proveedor-de-cajas-para-pizza"], ["Inventario en Nueva Jersey", "/es/inventario-nueva-jersey"], ["Proveedor de respaldo", "/es/proveedor-de-respaldo"], ["Puerto de Miami", "/es/puerto-de-miami"]] },
-  { heading: "Guías", links: [["Precio por caja", "/es/precio-de-cajas-para-pizza"], ["Cómo importar", "/es/importar-cajas-para-pizza"]] },
-  { heading: "Contacto", links: [["Solicitar cotización", "/es/solicitar-cotizacion"], ["Pedir muestras", "/es/solicitar-muestras"], ["Privacidad", "/es/privacidad"]] },
+  { heading: "Productos", links: [
+    ["Cajas para pizza", "/es/cajas-para-pizza"], ["Cajas personalizadas", "/es/cajas-para-pizza-personalizadas"], ["Marca propia", "/es/cajas-para-pizza-marca-propia"],
+    ["Cajas para frutas y verduras", "/es/cajas-para-frutas-y-verduras"], ["Cajas para plántulas", "/es/cajas-para-plantulas"], ["Cajas RSC", "/es/cajas-rsc"], ["Papel al por mayor", "/es/papel-al-por-mayor"] ] },
+  { heading: "Suministro", links: [
+    ["Proveedor para licitaciones", "/es/proveedor-de-cajas-para-pizza"], ["Programa de suministro", "/es/programa-de-suministro"], ["Hecho en Europa", "/es/origen/europa"], ["Hecho en Turquía", "/es/origen/turquia"], ["Puertos de EE. UU.", "/es/puertos"],
+    ["Inventario en Nueva Jersey", "/es/inventario-nueva-jersey"], ["Proveedor de respaldo", "/es/proveedor-de-respaldo"], ["Calculadora de costos", "/es/calculadora-de-costos"] ] },
+  { heading: "Guías", links: [
+    ["Guías de compra", "/es/guias"], ["Medidas", "/es/medidas-de-cajas-para-pizza"], ["Precio por caja", "/es/guias/precio-de-cajas-para-pizza"], ["Caso antidumping", "/es/guias/caso-antidumping-cajas-para-pizza"], ["Comparaciones", "/es/comparar"], ["A quién suministramos", "/es/clientes"], ["Preguntas frecuentes", "/es/preguntas-frecuentes"] ] },
+  { heading: "Empresa", links: [["Nosotros", "/es/nosotros"], ["Contacto", "/es/contacto"], ["Solicitar cotización", "/es/solicitar-cotizacion"], ["Pedir muestras", "/es/solicitar-muestras"], ["Privacidad", "/es/privacidad"]] },
 ] };

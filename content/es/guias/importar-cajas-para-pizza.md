@@ -1,14 +1,14 @@
 ---
 type: guide
-order: 5
-parent: /es
+order: 6
+parent: /es/guias
 translationOf: /guides/importing-pizza-boxes-to-the-us
 label: "Cómo importar cajas para pizza"
 title: "Cómo Importar Cajas para Pizza a EE. UU.: Aranceles"
 h1: "Cómo importar cajas para pizza a Estados Unidos"
 description: "Código arancelario, aranceles por país en diciembre de 2026, cargos de aduana, caso antidumping y pasos para importar cajas para pizza a EE. UU."
 answer: "Las cajas corrugadas para pizza se clasifican normalmente en el código HTS 4819.10.00, sin arancel general. En diciembre de 2026 se suma un arancel de 10% para la Unión Europea, 12.5% para Turquía y 37.5% para China. Turquía, China y Malasia enfrentan además un caso antidumping abierto."
-related: [/es/precio-de-cajas-para-pizza, /es/puerto-de-miami, /es/proveedor-de-cajas-para-pizza]
+related: [/es/guias/precio-de-cajas-para-pizza, /es/puertos/miami, /es/proveedor-de-cajas-para-pizza]
 sources:
   - label: "USTR: aviso 91 FR 47318, 28 de julio de 2026 (en inglés)"
     url: "https://www.govinfo.gov/content/pkg/FR-2026-07-28/html/2026-15181.htm"

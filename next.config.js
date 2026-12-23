@@ -48,6 +48,9 @@ module.exports = {
       ...to("/industries/frozen-pizza", "/industries/frozen-pizza-manufacturers"),
       ...to("/industries", "/buyers", "/buyers/:p"),
       ...to("/get-quote", "/download-catalog"),
+      ...to("/es/puertos/miami", "/es/puerto-de-miami"),
+      ...to("/es/guias/precio-de-cajas-para-pizza", "/es/precio-de-cajas-para-pizza"),
+      ...to("/es/guias/importar-cajas-para-pizza", "/es/importar-cajas-para-pizza"),
     ];
   },
 };

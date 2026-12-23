@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { pizzaBox, perContainer, demurrage, mpf, landedCost } from "./landed-cost.ts";
+import { calculatorText } from "./calculator-text.ts";
+import { boxes, origins, pizzaBox, perContainer, ports, demurrage, mpf, landedCost } from "./landed-cost.ts";
 
 const near = (a: number, b: number, tol: number) => assert.ok(Math.abs(a - b) <= tol, `${a} vs ${b}`);
 
@@ -29,4 +30,10 @@ test("landed cost adds up and rounds containers up", () => {
   assert.equal(r.containers, 2);
   assert.equal(r.freight, 6000);
   near(r.total, r.goods * 1.125 + 6000 + 1800 + 350 + mpf(r.goods) + r.goods * 0.00125, 0.01);
+});
+
+test("every calculator text from the model exists in Spanish", () => {
+  const t = calculatorText("es");
+  for (const o of origins) for (const text of [o.name, o.dutyNote, ...Object.values(o.lanes).map((l) => l.note)]) assert.ok(t(text));
+  for (const { name } of [...boxes, ...ports]) assert.ok(t(name));
 });

@@ -1,6 +1,6 @@
 ---
 type: product
-order: 3
+order: 2
 parent: /es/cajas-para-pizza
 translationOf: /custom-printed-pizza-boxes
 label: "Cajas personalizadas"
@@ -8,7 +8,7 @@ title: "Cajas para Pizza Personalizadas con su Logotipo"
 h1: "Cajas para pizza personalizadas, impresas con su logotipo"
 description: "Cajas para pizza con su logotipo, impresas por mayoreo en flexografía u offset. Compare métodos, colores, archivos y pasos de aprobación."
 answer: "La opción más económica es imprimir de uno a tres colores directamente sobre el cartón, en flexografía. Las placas se pagan una vez por diseño, así que en un contenedor su costo por caja es casi cero."
-related: [/es/precio-de-cajas-para-pizza, /es/solicitar-muestras, /es/proveedor-de-cajas-para-pizza]
+related: [/es/guias/precio-de-cajas-para-pizza, /es/solicitar-muestras, /es/proveedor-de-cajas-para-pizza]
 faqs:
   - q: "¿Qué archivo necesito para imprimir mi logotipo?"
     a: "Un PDF o AI vectorial, con las fuentes convertidas en curvas y los colores indicados en Pantone. Lo colocamos sobre el plano de su medida y le enviamos una prueba antes de hacer las placas."
