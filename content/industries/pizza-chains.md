@@ -37,6 +37,8 @@ faqs:
 
 You can stop after any phase. Phase three alone gives you a tested alternative.
 
+Still choosing a brand? Our [franchise finder](/franchises) compares cost, [yearly fees](/franchises/pizza-franchise-fees) and [shop growth](/franchises/fastest-growing-pizza-franchises).
+
 ## Bring these numbers to the first call
 
 Boxes per month by size, number of stores by state, current board, current delivered price and longest delivery time. With those we can tell you in one reply whether we are likely to help.

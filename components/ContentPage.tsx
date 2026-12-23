@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BoxCalculator } from "@/components/BoxCalculator";
+import { FranchiseFinder } from "@/components/FranchiseFinder";
 import { JsonLd } from "@/components/JsonLd";
 import { PizzaCostCalculator } from "@/components/PizzaCostCalculator";
 import { PizzeriaPlanner } from "@/components/PizzeriaPlanner";
@@ -17,10 +18,10 @@ const date = (d: string, lang: Lang) => new Date(d + "T00:00:00Z").toLocaleDateS
 
 const guidesNote: Record<Lang, string> = { en: "/about#how-our-guides-are-written", es: "/es/nosotros#como-escribimos-las-guias" };
 
-/** Calculators shown above the text of a page with type "tool". */
-const tools: Record<string, React.ComponentType> = { "/tools/pizzeria-planner": PizzeriaPlanner, "/tools/pizza-box-calculator": BoxCalculator, "/tools/pizza-cost-calculator": PizzaCostCalculator };
+/** Calculators and finders shown above the text of a page. */
+const tools: Record<string, React.ComponentType> = { "/tools/pizzeria-planner": PizzeriaPlanner, "/tools/pizza-box-calculator": BoxCalculator, "/tools/pizza-cost-calculator": PizzaCostCalculator, "/franchises": FranchiseFinder };
 /** Hubs with many pages list them with icons. The others show photo cards. */
-const listed = ["/guides", "/compare", "/start", "/equipment"];
+const listed = ["/guides", "/compare", "/start", "/equipment", "/franchises"];
 
 /** One Markdown page, in its own language. */
 export function ContentPage({ page }: { page: Page }) {
@@ -36,7 +37,7 @@ export function ContentPage({ page }: { page: Page }) {
 
   const cards = kids.length > 0 && (
       <Wrap className="py-12">
-        <h2 className="mb-7 text-3xl font-extrabold">{original === "/guides" ? t("All guides") : page.lang === "en" ? `Explore ${page.label.toLowerCase().replace("us ports", "US ports")}` : t("Explore")}</h2>
+        <h2 className="mb-7 text-3xl font-extrabold">{original === "/guides" ? t("All guides") : original === "/franchises" ? "Franchise guides" : page.lang === "en" ? `Explore ${page.label.toLowerCase().replace("us ports", "US ports")}` : t("Explore")}</h2>
         <Cards pages={kids} />
       </Wrap>
     );

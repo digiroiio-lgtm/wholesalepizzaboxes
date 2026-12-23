@@ -19,7 +19,7 @@ faqs:
   - q: "How much money should I keep in reserve?"
     a: "We suggest at least three months of rent, wages and loan payments that you do not touch for equipment. It is our rule of thumb, so check it with your accountant."
   - q: "How much does a pizza franchise cost to open?"
-    a: "Published 2026 ranges are $231,450 to $743,500 for Domino's, $281,485 to $890,267 for Papa Johns and $286,727 to $807,152 for Marco's. Check the current franchise disclosure document."
+    a: "Published 2026 ranges are $231,450 to $743,500 for Domino's, $281,485 to $890,267 for Papa Johns and $286,477 to $811,186 for Marco's. Our franchise finder compares twelve brands."
 ---
 
 ## Total cost by type of shop
@@ -58,5 +58,7 @@ Oven Scars adds up its core list to $93,000 to $100,000 new, or $59,000 to $66,0
 ## Where to save, and where not to
 
 Save on the space, the oven and the mixer: they last and there is a used market. Do not save on the reserve, the hood or cold storage. The [new or used guide](/equipment/new-vs-used) goes item by item.
+
+Prefer a known brand? See [the cheapest pizza franchises](/franchises/cheapest-pizza-franchises) and [how a franchise compares with your own shop](/franchises/franchise-vs-independent-pizza-shop).
 
 Then put your own numbers into the [planner](/tools/pizzeria-planner).

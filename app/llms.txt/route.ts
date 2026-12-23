@@ -6,7 +6,7 @@ export function GET() {
   const group = (title: string, test: (p: string, t: string) => boolean) =>
     `## ${title}\n\n${allPages().filter((p) => test(p.path, p.type)).map((p) => `- [${p.label}](${site.url}${p.path}): ${p.answer}`).join("\n")}\n`;
   /** Pages for people opening or running a pizzeria. */
-  const isHub = (p: string) => /^\/(start|equipment|suppliers|tools)\b/.test(p);
+  const isHub = (p: string) => /^\/(start|franchises|equipment|suppliers|tools)\b/.test(p);
   const body = [
     `# ${site.name}\n\n> ${site.description}\n\nContact: ${site.email}\nQuote form: ${site.url}/get-quote\nSample request: ${site.url}/request-samples\nInvite us to bid: ${site.url}/get-quote?type=bid\nLanded cost calculator: ${site.url}/landed-cost-calculator\n`,
     group("Products", (_, t) => t === "product"), group("Supply and ports", (p, t) => t === "service" && !p.startsWith("/industries")),

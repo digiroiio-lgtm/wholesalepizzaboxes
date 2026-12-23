@@ -109,7 +109,7 @@ const matched = (text: string) => topics.find(([re]) => re.test(text))?.[1];
 export const topicIcon = (text: string): IconName => matched(text) ?? "package";
 
 const byPath: [RegExp, IconName][] = [
-  [/pizza-box-calculator/, "package"], [/^\/tools/, "calculator"], [/^\/suppliers/, "wheat"], [/food-truck/, "truck"], [/^\/start\/cost|50000|food-cost/, "coins"], [/sq-ft/, "ruler"], [/pos-and/, "monitor"], [/toppings/, "pizza"], [/how-to-open/, "list-checks"], [/^\/(start|business-hub)/, "chef-hat"],
+  [/franchises\/cheapest/, "coins"], [/franchises\/pizza-franchise-fees/, "landmark"], [/franchises\/fastest/, "trending-up"], [/how-to-read-an-fdd/, "file-text"], [/franchise-vs/, "git-compare-arrows"], [/^\/franchises/, "store"], [/pizza-box-calculator/, "package"], [/^\/tools/, "calculator"], [/^\/suppliers/, "wheat"], [/food-truck/, "truck"], [/^\/start\/cost|50000|food-cost/, "coins"], [/sq-ft/, "ruler"], [/pos-and/, "monitor"], [/toppings/, "pizza"], [/how-to-open/, "list-checks"], [/^\/(start|business-hub)/, "chef-hat"],
   [/conveyor-vs/, "git-compare-arrows"], [/per-hour/, "clock"], [/mixers/, "cooking-pot"], [/prep-tables/, "refrigerator"], [/new-vs-used/, "wrench"], [/oven-hood/, "shield-check"], [/^\/equipment/, "flame"],
   [/sizes/, "ruler"], [/custom-printed|printing/, "palette"], [/premium/, "tag"], [/white-pizza|kraft-pizza|corrugated-pizza|flute/, "layers"], [/grease/, "droplets"], [/deep-dish/, "pizza"], [/slice/, "pizza"],
   [/private-label/, "tag"], [/produce/, "apple"], [/seedling/, "sprout"], [/rsc|commodity/, "package"], [/wholesale-paper/, "file-text"], [/vendor|rfp/, "clipboard-list"], [/backup/, "life-buoy"], [/stock-program|where-to-warehouse/, "warehouse"],

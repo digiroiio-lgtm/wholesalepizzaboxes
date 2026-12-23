@@ -6,7 +6,7 @@ title: "Pizza Business Hub: Start, Equip and Run a Pizzeria"
 h1: "Everything you need to start, run and grow your pizza business"
 description: "Plan a pizzeria, compare ovens and mixers with listed prices, find ingredient suppliers and work out how many pizza boxes you need."
 answer: "Discover equipment, compare suppliers and plan your kitchen. Every price and output here names its source and the date we checked it."
-children: [/start, /equipment, /suppliers, /tools, /start/pizza-pos-and-online-ordering, /tools/pizza-box-calculator]
+children: [/start, /franchises, /equipment, /suppliers, /tools, /tools/pizza-box-calculator]
 cta: { label: "Plan my pizzeria", href: "/tools/pizzeria-planner" }
 faqs:
   - q: "Do you sell pizza ovens or ingredients?"
@@ -21,6 +21,7 @@ faqs:
 
 - **Trying it from a truck or a market stall.** Start with the [food truck checklist](/start/pizza-food-truck-checklist), then size the oven.
 - **Opening a first shop.** Read [what it costs](/start/cost-to-open-a-pizza-shop), then run the [planner](/tools/pizzeria-planner).
+- **Thinking about a known brand.** Compare costs and fees in the [franchise finder](/franchises).
 - **Already open.** Check your [food cost](/tools/pizza-cost-calculator) and whether the [oven limits your Friday](/equipment/pizzas-per-hour).
 - **Growing to several shops.** One box, one oven setup and one spec save the most. See [packaging for chains](/industries/pizza-chains).
 

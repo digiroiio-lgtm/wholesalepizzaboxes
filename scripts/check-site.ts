@@ -20,7 +20,7 @@ let shortest = { path: "", words: Infinity };
 // Forms, legal and contact pages do one job and may be short.
 const mayBeShort = /^\/(get-quote|request-samples|contact|privacy|es\/(solicitar-|privacidad|contacto))/;
 // Index pages repeat the summaries of the pages they list.
-const isIndex = (p: string) => ["/", "/faq", "/guides", "/compare", "/industries", "/business-hub", "/start", "/equipment", "/tools"].includes(findRoute(p)?.translationOf ?? p);
+const isIndex = (p: string) => ["/", "/faq", "/guides", "/compare", "/industries", "/business-hub", "/start", "/franchises", "/equipment", "/tools"].includes(findRoute(p)?.translationOf ?? p);
 
 for (const r of all) {
   const err = (m: string) => errors.push(`${r.path}: ${m}`);

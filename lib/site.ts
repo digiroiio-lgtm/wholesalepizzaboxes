@@ -45,7 +45,7 @@ export const footer: Record<Lang, Column[]> = { en: [
     ["Vendor for RFPs", "/pizza-box-vendor"], ["Supply program", "/supply-program"], ["Made in Europe", "/sourcing/europe"], ["Made in Türkiye", "/sourcing/turkey"], ["US ports compared", "/ports"],
     ["New Jersey stock program", "/new-jersey-stock-program"], ["Backup supplier", "/backup-pizza-box-supplier"], ["Landed cost calculator", "/landed-cost-calculator"] ] },
   { heading: "Learn", links: [
-    ["Buying guides", "/guides"], ["Pizza business hub", "/business-hub"], ["Pizzeria planner", "/tools/pizzeria-planner"], ["Pizza equipment", "/equipment"], ["Box sizes", "/sizes"], ["Antidumping case", "/guides/pizza-box-antidumping-case"], ["RFP template", "/guides/pizza-box-rfp-template"], ["Comparisons", "/compare"], ["Who we supply", "/industries"], ["FAQ", "/faq"] ] },
+    ["Buying guides", "/guides"], ["Pizza business hub", "/business-hub"], ["Pizzeria planner", "/tools/pizzeria-planner"], ["Pizza franchise finder", "/franchises"], ["Pizza equipment", "/equipment"], ["Box sizes", "/sizes"], ["Antidumping case", "/guides/pizza-box-antidumping-case"], ["RFP template", "/guides/pizza-box-rfp-template"], ["Comparisons", "/compare"], ["Who we supply", "/industries"], ["FAQ", "/faq"] ] },
   { heading: "Company", links: [["About", "/about"], ["Contact", "/contact"], ["Request a quote", "/get-quote"], ["Request samples", "/request-samples"], ["Privacy", "/privacy"]] },
 ], es: [
   { heading: "Productos", links: [
