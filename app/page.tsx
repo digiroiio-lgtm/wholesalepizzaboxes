@@ -1,92 +1,119 @@
-import { pageMetadata } from "@/lib/metadata";
-import { HeroSection } from "@/components/HeroSection";
-import { Section } from "@/components/Section";
-import { TrustBadges } from "@/components/TrustBadges";
-import { ProductCard } from "@/components/ProductCard";
-import { SizeCard } from "@/components/SizeCard";
-import { IndustryCard } from "@/components/IndustryCard";
-import { ComparisonTable } from "@/components/ComparisonTable";
-import { ResourceCard } from "@/components/ResourceCard";
-import { FAQAccordion } from "@/components/FAQAccordion";
-import { TestimonialCard } from "@/components/TestimonialCard";
-import { QuoteForm } from "@/components/QuoteForm";
-import { FinalCTA } from "@/components/FinalCTA";
-import { globalFaqs, industries, products, sizes, testimonials } from "@/lib/data/site";
+import Link from "next/link";
+import { Dieline } from "@/components/Dieline";
+import { FaqList, PageList, QuoteBand, Wrap } from "@/components/ui";
+import { JsonLd } from "@/components/JsonLd";
+import { getPage, type Page } from "@/lib/content";
+import { perContainer, pizzaBox } from "@/lib/landed-cost";
+import { faqSchema, meta } from "@/lib/seo";
 
-export const metadata = pageMetadata({
-  title: "Wholesale Pizza Boxes | Bulk & Custom Printed Pizza Boxes",
-  description:
-    "Get bulk and custom printed pizza boxes with dependable lead times, quality materials, and nationwide U.S. delivery for foodservice buyers.",
+export const metadata = meta({
+  title: "Wholesale Pizza Boxes in Bulk | US Container Supply",
+  description: "Wholesale pizza boxes made in Türkiye and Europe, shipped by the container to New York/New Jersey and Florida, or by the pallet from New Jersey stock.",
   path: "/",
 });
 
-export default function HomePage() {
+const faqs = [
+  { q: "Where are the pizza boxes made?", a: "At corrugated plants in Türkiye and the European Union. The quote names the country of origin, because it decides the US duty rate." },
+  { q: "What is the minimum order?", a: "One full 40 ft container for direct import, which can mix sizes on the same board. Smaller buyers can ask for pallets through the New Jersey stock program." },
+  { q: "Which US ports do you ship to?", a: "Mainly New York/New Jersey, Port Everglades and Miami, with Savannah and Jacksonville as options for the Southeast." },
+  { q: "Can you act as a second supplier?", a: "Yes. We can approve your box now and hold a reserve in New Jersey, so you have stock when your main supplier is late." },
+];
+const pick = (...paths: string[]) => paths.map(getPage).filter((p): p is Page => !!p);
+const n = (x: number) => x.toLocaleString("en-US");
+
+export default function Home() {
   return (
     <>
-      <HeroSection />
-      <Section><TrustBadges /></Section>
-      <Section>
-        <h2 className="mb-6 text-2xl font-bold">Wholesale Pizza Boxes Built for High-Volume Food Businesses</h2>
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {products.slice(0, 6).map((slug) => <ProductCard key={slug} title={slug.replaceAll("-", " ")} href={`/${slug}`} />)}
+      <JsonLd graph={[faqSchema(faqs)]} />
+      <section className="bg-board">
+        <Wrap className="grid items-center gap-10 py-12 md:py-16 lg:grid-cols-[1fr_1.05fr]">
+          <div>
+            <h1 className="text-4xl font-extrabold leading-[1.04] md:text-6xl">Wholesale pizza boxes, by the container</h1>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed md:text-xl">Made in Türkiye and Europe for US chains and distributors. Landed at New York/New Jersey or Florida, or held in New Jersey and delivered by the pallet.</p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link href="/get-quote" className="btn btn-red">Request a quote</Link>
+              <Link href="/landed-cost-calculator" className="btn btn-line">Calculate landed cost</Link>
+            </div>
+          </div>
+          <Dieline />
+        </Wrap>
+      </section>
+
+      <Wrap className="py-14 md:py-20">
+        <div className="grid gap-8 lg:grid-cols-[1fr_1.7fr] lg:gap-14">
+          <div>
+            <h2 className="text-3xl font-extrabold md:text-4xl">What one container holds</h2>
+            <p className="mt-4 leading-relaxed text-soft">The number of boxes in a 40 ft container sets the freight on each one. E-flute is thinner, so almost twice as many fit.</p>
+            <p className="mt-4"><Link href="/sizes" className="link font-semibold">See every size from 8 to 20 inches</Link></p>
+          </div>
+          <div className="table-wrap !mt-0" tabIndex={0} role="region" aria-label="Boxes per container">
+            <table>
+              <thead><tr><th scope="col">Box</th><th scope="col">B-flute</th><th scope="col">Freight per box*</th><th scope="col">E-flute</th><th scope="col">Freight per box*</th></tr></thead>
+              <tbody>
+                {[12, 14, 16, 18].map((s) => {
+                  const b = perContainer(pizzaBox(s, "B")), e = perContainer(pizzaBox(s, "E"));
+                  return <tr key={s}><th scope="row"><Link className="link" href={`/sizes/${s}-inch`}>{s} inch</Link></th><td>{n(b)}</td><td>{((3472 / b) * 100).toFixed(1)}¢</td><td>{n(e)}</td><td>{((3472 / e) * 100).toFixed(1)}¢</td></tr>;
+                })}
+              </tbody>
+            </table>
+            <p className="py-3 text-sm text-soft">*At $3,472 for a 40 ft container from Istanbul to New York, listed in December 2026. Estimated counts, floor-loaded.</p>
+          </div>
         </div>
-      </Section>
-      <Section>
-        <h2 className="mb-6 text-2xl font-bold">Shop Pizza Boxes by Size</h2>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {sizes.map((size) => <SizeCard key={size} size={size} />)}
-        </div>
-      </Section>
-      <Section>
-        <h2 className="mb-3 text-2xl font-bold">Custom Printed Pizza Boxes for Your Brand</h2>
-        <p className="text-slate-700">From one-color logo boxes to full-color campaigns, we help operators scale branded packaging with repeatable print quality and procurement-ready lead times.</p>
-      </Section>
-      <Section>
-        <h2 className="mb-6 text-2xl font-bold">Packaging for Pizzerias, Chains & Distributors</h2>
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {industries.slice(0, 6).map((industry) => <IndustryCard key={industry} slug={industry} />)}
-        </div>
-      </Section>
-      <Section>
-        <h2 className="mb-3 text-2xl font-bold">Why Buyers Choose Wholesale Pizza Boxes</h2>
-        <ul className="grid gap-2 text-slate-700 md:grid-cols-2">
-          <li>• Dedicated wholesale account support</li>
-          <li>• Manufacturing-backed material and print options</li>
-          <li>• Nationwide freight and delivery planning</li>
-          <li>• Bulk pricing with transparent MOQ planning</li>
-        </ul>
-      </Section>
-      <Section>
-        <h2 className="mb-3 text-2xl font-bold">Manufacturing, Printing & Supply Capability</h2>
-        <p className="text-slate-700">Industrial production planning, QA checkpoints, and print workflow controls support reliable packaging programs for multi-location operations.</p>
-      </Section>
-      <Section>
-        <h2 className="mb-4 text-2xl font-bold">Compare Wholesale vs Retail Pizza Box Buying</h2>
-        <ComparisonTable left="Wholesale Supplier" right="Retail Seller" />
-      </Section>
-      <Section>
-        <h2 className="mb-4 text-2xl font-bold">Buyer Guide Preview</h2>
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {["wholesale-pizza-box-buying-guide", "custom-printing-guide", "foodservice-packaging-guide"].map((slug) => (
-            <ResourceCard key={slug} slug={slug} basePath="/guides" />
-          ))}
-        </div>
-      </Section>
-      <Section>
-        <h2 className="mb-4 text-2xl font-bold">FAQ</h2>
-        <FAQAccordion faqs={globalFaqs} />
-      </Section>
-      <Section>
-        <h2 className="mb-4 text-2xl font-bold">Testimonials</h2>
-        <div className="grid gap-4 md:grid-cols-3">
-          {testimonials.map((item) => <TestimonialCard key={item.name} name={item.name} quote={item.quote} />)}
-        </div>
-      </Section>
-      <Section>
-        <h2 className="mb-4 text-2xl font-bold">Get Bulk Pricing on Pizza Boxes</h2>
-        <QuoteForm compact />
-      </Section>
-      <FinalCTA />
+      </Wrap>
+
+      <section className="border-y border-line">
+        <Wrap className="py-14 md:py-20">
+          <h2 className="text-3xl font-extrabold md:text-4xl">Three ways to buy</h2>
+          <div className="mt-8 grid gap-10 md:grid-cols-3">
+            {[
+              ["Direct container", "The lowest price per box. You plan ahead, receive a full container and use your own space.", "/ports", "Compare US ports"],
+              ["Pallets from New Jersey", "You pay more per box and wait for a truck, not a ship. We handle import, storage and release.", "/new-jersey-stock-program", "How the stock program works"],
+              ["Backup supply", "Keep your current supplier. Hold a reserve with us for the week a delivery does not arrive.", "/backup-pizza-box-supplier", "Set up a reserve"],
+            ].map(([t, d, href, cta]) => (
+              <div key={t} className="border-t-4 border-kraft pt-5">
+                <h3 className="text-xl font-bold">{t}</h3>
+                <p className="mt-2 leading-relaxed text-soft">{d}</p>
+                <Link href={href} className="link mt-3 inline-block font-semibold">{cta}</Link>
+              </div>
+            ))}
+          </div>
+        </Wrap>
+      </section>
+
+      <Wrap className="py-14 md:py-20">
+        <h2 className="mb-6 text-3xl font-extrabold md:text-4xl">Boxes we supply</h2>
+        <PageList pages={pick("/custom-printed-pizza-boxes", "/corrugated-pizza-boxes", "/white-pizza-boxes", "/kraft-pizza-boxes", "/private-label-pizza-boxes", "/produce-boxes", "/seedling-boxes", "/wholesale-paper")} />
+      </Wrap>
+
+      <section className="bg-board">
+        <Wrap className="grid gap-8 py-14 md:py-20 lg:grid-cols-[1fr_1.7fr] lg:gap-14">
+          <div>
+            <h2 className="text-3xl font-extrabold md:text-4xl">Türkiye, Europe or China?</h2>
+            <p className="mt-4 leading-relaxed text-soft">Origin decides duty, and duty can outweigh a cheaper factory price.</p>
+            <p className="mt-4"><Link href="/compare/turkey-vs-china-pizza-boxes" className="link font-semibold">Read the full comparison</Link></p>
+          </div>
+          <div className="table-wrap !mt-0" tabIndex={0} role="region" aria-label="Origins compared">
+            <table>
+              <thead><tr><th scope="col">Made in</th><th scope="col">US duty</th><th scope="col">40 ft to New York</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><Link className="link" href="/sourcing/turkey">Türkiye</Link></th><td>12.5%</td><td>$2,721 to $3,472</td></tr>
+                <tr><th scope="row"><Link className="link" href="/sourcing/europe">Greece and Italy</Link></th><td>10%, with 15% proposed</td><td>about $2,500</td></tr>
+                <tr><th scope="row">China</th><td>37.5%</td><td>about $7,386</td></tr>
+              </tbody>
+            </table>
+            <p className="py-3 text-sm text-soft">Public listings and USTR notices as of December 23, 2026. <Link className="link" href="/guides/importing-pizza-boxes-to-the-us">Sources and details</Link></p>
+          </div>
+        </Wrap>
+      </section>
+
+      <Wrap className="py-14 md:py-20">
+        <h2 className="mb-6 text-3xl font-extrabold md:text-4xl">Guides for buyers</h2>
+        <PageList pages={pick("/guides/where-to-buy-pizza-boxes", "/guides/pizza-chain-packaging-spec", "/guides/pizza-box-cost", "/guides/food-safety-fda-pfas", "/guides/where-to-warehouse-in-the-us", "/guides/history-of-the-pizza-box")} />
+        <h2 className="mb-6 mt-16 text-3xl font-extrabold md:text-4xl">Common questions</h2>
+        <FaqList faqs={faqs} />
+        <p className="mt-5"><Link href="/faq" className="link font-semibold">Read all questions</Link></p>
+      </Wrap>
+      <QuoteBand />
     </>
   );
 }

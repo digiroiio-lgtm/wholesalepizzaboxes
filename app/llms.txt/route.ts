@@ -1,0 +1,14 @@
+import { allPages } from "@/lib/content";
+import { site } from "@/lib/site";
+export const dynamic = "force-static";
+/** Plain-text index with the direct answer from each page, for AI assistants. */
+export function GET() {
+  const group = (title: string, test: (p: string, t: string) => boolean) =>
+    `## ${title}\n\n${allPages().filter((p) => test(p.path, p.type)).map((p) => `- [${p.label}](${site.url}${p.path}): ${p.answer}`).join("\n")}\n`;
+  const body = [
+    `# ${site.name}\n\n> ${site.description}\n\nContact: ${site.email}\nQuote form: ${site.url}/get-quote\nLanded cost calculator: ${site.url}/landed-cost-calculator\n`,
+    group("Products", (_, t) => t === "product"), group("Supply and ports", (p, t) => t === "service" && !p.startsWith("/industries")),
+    group("Who we supply", (p) => p.startsWith("/industries/")), group("Guides and comparisons", (_, t) => t === "guide"),
+  ].join("\n");
+  return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+}

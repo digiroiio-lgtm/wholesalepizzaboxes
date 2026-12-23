@@ -1,36 +1,27 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# wholesalepizzaboxes.com
 
-## Getting Started
+B2B lead site for corrugated packaging from Türkiye and Europe to US ports. Next.js, Tailwind, Markdown content.
 
-First, run the development server:
+## Run
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+npm install
+npm run dev          # http://localhost:3000
+npm test             # landed cost model
+npm run check:seo    # titles, descriptions, links, duplicate questions
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Edit content
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Every file in `content/` is a page: `content/guides/pizza-box-cost.md` is `/guides/pizza-box-cost`. The block at the top holds the title, H1, description, short answer, FAQs and sources. Change `updated` when you change facts. The sitemap, breadcrumbs, structured data and `/llms.txt` follow automatically.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`docs/keywords.md` lists which page answers which search.
 
-## Learn More
+## Update freight, duty and demurrage
 
-To learn more about Next.js, take a look at the following resources:
+Edit `lib/landed-cost.ts` and set `RATES_CHECKED` to the date you checked them. Some guides quote the same figures, so search `content/` for the old number.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Settings
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Copy `.env.example`. Without the three email settings the quote form tells visitors to write by email; it never pretends a request was sent.

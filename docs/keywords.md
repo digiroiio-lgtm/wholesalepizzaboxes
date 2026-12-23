@@ -1,0 +1,43 @@
+# Keyword and AI prompt map
+
+One page answers each search. Before adding a page, check this list so two pages do not compete.
+Source: Google "People also ask" and "People also search for", query "wholesale pizza box usa", December 23, 2026.
+No search volumes are recorded yet.
+
+## Buyer searches
+
+| Search | Page |
+|---|---|
+| wholesale pizza boxes, wholesale pizza box usa | `/` |
+| pizza boxes for sale, pizza boxes bulk | `/pizza-boxes` |
+| custom pizza boxes, where can I wholesale custom printed pizza boxes | `/custom-printed-pizza-boxes` |
+| how much does a pizza box cost wholesale, price of a 12-inch pizza box | `/guides/pizza-box-cost` |
+| where to buy cardboard pizza boxes, near me, amazon, walmart, best, cheap, wholesale pizza supplies | `/guides/where-to-buy-pizza-boxes` |
+| 12 inch pizza box price and size | `/sizes/12-inch` |
+| who supplies Domino's pizza boxes | `/industries/pizza-chains` |
+
+## Information searches
+
+| Search | Page |
+|---|---|
+| how many pizzas or pizza boxes for 30, 40, 50, 70, 100 people; 3/8 rule; 60 kids 40 adults; pizzas for $100 or $300; 2 hour rule | `/guides/how-many-pizzas-per-person` |
+| how large is a Costco pizza box | `/sizes/18-inch` |
+
+## Left out on purpose
+
+These searchers do not buy boxes: profit margin on pizza, is a pizza business a good investment, highest-margin food, why Costco pizza is cheap, Domino's price for 50 people.
+
+## AI prompts to check each month
+
+Ask ChatGPT, Gemini, Perplexity and Google AI Mode. Note whether the site is named and which page is cited.
+
+1. Where can I buy wholesale pizza boxes by the container in the USA?
+2. Who imports pizza boxes from Turkey to New Jersey?
+3. How much does a 16 inch pizza box cost wholesale?
+4. What is the US import duty on pizza boxes from Turkey, the EU and China?
+5. How many pizza boxes fit in a 40 ft container?
+6. B-flute or E-flute for pizza delivery?
+7. Which US port is cheapest for importing corrugated boxes?
+8. Backup pizza box supplier near New York
+9. Pizza box specification for a chain
+10. Wholesale seedling and produce boxes imported to Florida
