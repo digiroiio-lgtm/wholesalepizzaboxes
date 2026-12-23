@@ -60,6 +60,14 @@ for (const r of all) {
     unique.set(k + v, r.path);
   }
 
+  // Images: described, sized (no layout shift) and present
+  const imgs = [...main.matchAll(/<img\b[^>]*>/g)].map((m) => m[0]);
+  if (!imgs.length && !mayBeShort.test(r.path)) err("has no photo");
+  for (const img of imgs) {
+    if (!/\salt="[^"]{10,}"/.test(img) || !/\swidth="\d+"/.test(img) || !/\sheight="\d+"/.test(img)) err(`photo needs alt, width and height: ${img.slice(0, 90)}`);
+    for (const [src] of img.matchAll(/\/photos\/[\w-]+\.webp/g)) if (!fs.existsSync(path.join(process.cwd(), "public", src))) err(`photo ${src} is missing`);
+  }
+
   // Structured data
   const nodes = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap((m) => JSON.parse(m[1])["@graph"]) as Record<string, unknown>[];
   const ids = new Set(nodes.map((n) => n["@id"]).filter(Boolean));

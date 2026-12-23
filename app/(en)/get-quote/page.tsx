@@ -24,9 +24,9 @@ export default function Page() {
       <p className="mt-4 max-w-2xl text-lg text-soft">Sizes, quantity and destination are enough to start. You can add samples or invite us to an annual bid in the same form.</p>
       <div className="mt-10 grid gap-12 lg:grid-cols-[1.8fr_1fr]">
         <QuoteForm email={site.email} />
-        <aside className="self-start border-t-4 border-kraft pt-5">
+        <aside className="self-start rounded-xl bg-board p-6">
           <h2 className="text-xl font-bold">What happens next</h2>
-          <ol className="mt-3 list-decimal space-y-3 pl-5 text-soft">
+          <ol className="steps mt-5 text-soft">
             <li>We check whether import suits your volume, and tell you if it does not.</li>
             <li>We confirm the box specification with you.</li>
             <li>You receive a price that shows goods, freight and duty as separate lines.</li>

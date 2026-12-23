@@ -1,8 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
-import { Marked } from "marked";
+import { Marked, Renderer } from "marked";
+import { iconSvg, topicIcon } from "./icons.ts";
 import { langOf, locales, type Lang } from "./i18n.ts";
+import { photoAttrs, photosOf } from "./photos.ts";
 import { slugify } from "./text.ts";
 
 /**
@@ -56,7 +58,15 @@ function load(file: string): Page {
       heading({ tokens, depth, text }) {
         const id = slugify(text);
         if (depth === 2) toc.push({ id, text });
-        return `<h${depth} id="${id}">${this.parser.parseInline(tokens)}</h${depth}>\n`;
+        const icon = depth === 2 ? `<span class="icon-tile">${iconSvg(topicIcon(text), 22)}</span>` : "";
+        return `<h${depth} id="${id}">${icon}${icon ? "<span>" : ""}${this.parser.parseInline(tokens)}${icon ? "</span>" : ""}</h${depth}>\n`;
+      },
+      // Numbered lists become steps. Lists where every item opens with a bold phrase become cards.
+      list(token) {
+        const first = (i: typeof token.items[number]) => { const t = i.tokens[0]; return t && "tokens" in t ? t.tokens?.[0]?.type : undefined; };
+        const cards = token.items.length > 2 && token.items.every((i: typeof token.items[number]) => first(i) === "strong");
+        const html = Renderer.prototype.list.call(this, token);
+        return token.ordered ? html.replace("<ol", '<ol class="steps"') : cards ? html.replace("<ul", '<ul class="points"') : html;
       },
       table(token) {
         const row = (cells: typeof token.header, tag: string) =>
@@ -65,12 +75,21 @@ function load(file: string): Page {
       },
     },
   });
-  const html = marked.parse(content, { async: false });
   const url = "/" + path.relative(ROOT, file).replace(/\\/g, "/").replace(/(\/index)?\.md$/, "");
+  const html = withPhoto(marked.parse(content, { async: false }), { path: url, translationOf: data.translationOf });
   return {
     order: 50, faqs: [], related: [], sources: [], label: data.h1, published: "2026-12-23", updated: "2026-12-23", type: "page",
     ...data, path: url, lang: langOf(url), html, toc,
   } as unknown as Page;
+}
+
+/** Puts the page's second photo before its third section, when the page is long enough to need the pause. */
+function withPhoto(html: string, page: { path: string; translationOf?: string }): string {
+  const name = photosOf(page)[1];
+  const at = [...html.matchAll(/<h2 /g)][2]?.index;
+  if (!name || at === undefined) return html;
+  const attrs = Object.entries(photoAttrs(name, langOf(page.path))).map(([k, v]) => `${k.toLowerCase()}="${v}"`).join(" ");
+  return `${html.slice(0, at)}<img ${attrs} sizes="(min-width: 1024px) 720px, 92vw" loading="lazy" decoding="async" class="photo photo-wide">\n${html.slice(at)}`;
 }
 
 let cache: Page[] | undefined;

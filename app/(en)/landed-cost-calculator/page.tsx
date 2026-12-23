@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { Calculator } from "@/components/Calculator";
 import { JsonLd } from "@/components/JsonLd";
-import { Breadcrumbs, FaqList, QuoteBand, Wrap } from "@/components/ui";
+import { FaqList, H2, PageHero, QuoteBand, Wrap } from "@/components/ui";
 import { staticPage } from "@/lib/pages";
+import { photosOf } from "@/lib/photos";
 import { aboutUs, meta, pageGraph } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -22,13 +23,11 @@ export default function Page() {
   return (
     <>
       <JsonLd graph={pageGraph(page, { trail, faqs, main: { "@type": "WebApplication", name: "Landed cost calculator for corrugated boxes", url: site.url + page.path, description: page.description, applicationCategory: "BusinessApplication", operatingSystem: "Any", isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, publisher: aboutUs } })} />
-      <Wrap className="py-8 md:py-12">
-        <Breadcrumbs items={trail} />
-        <h1 className="mt-5 max-w-4xl text-4xl font-extrabold leading-[1.08] md:text-5xl">{page.h1}</h1>
-        <p className="mb-10 mt-4 max-w-3xl text-lg text-soft">Choose a box and an origin. The calculator adds freight, duty, fees and waiting time, then ranks five US ports by cost per box.</p>
+      <PageHero trail={trail} h1={page.h1} photo={photosOf(page)[0]} lead="Choose a box and an origin. The calculator adds freight, duty, fees and waiting time, then ranks five US ports by cost per box." />
+      <Wrap className="py-10 md:py-12">
         <Calculator />
         <section className="prose mt-14 max-w-3xl">
-          <h2>What the estimate leaves out</h2>
+          <H2 icon="triangle-alert">What the estimate leaves out</H2>
           <ul>
             <li>Terminal handling and fuel surcharges that a carrier may add to the listed rate</li>
             <li>Trucking differences between ports, unless you change the figure</li>

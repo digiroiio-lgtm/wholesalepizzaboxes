@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
-import { Breadcrumbs, Wrap } from "@/components/ui";
+import { H2, PageHero, Wrap } from "@/components/ui";
 import { staticPage } from "@/lib/pages";
+import { photosOf } from "@/lib/photos";
 import { aboutUs, meta, pageGraph } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -11,14 +12,13 @@ const trail = [{ label: "Home", path: "/" }, { label: page.label, path: page.pat
 
 export default function Page() {
   return (
-    <Wrap className="py-8 md:py-12">
+    <>
       <JsonLd graph={pageGraph(page, { type: "ContactPage", trail, about: aboutUs })} />
-      <Breadcrumbs items={trail} />
-      <h1 className="mt-5 text-4xl font-extrabold md:text-5xl">{page.h1}</h1>
-      <div className="prose mt-6 max-w-3xl">
-        <p>For prices, the <Link href="/get-quote">quote form</Link> is fastest because it asks for what we need to answer. You can also <Link href="/request-samples">request samples</Link> or <Link href="/get-quote?type=bid">invite us to bid</Link>.</p>
+      <PageHero trail={trail} h1={page.h1} photo={photosOf(page)[0]} lead={<>For prices, the <Link href="/get-quote" className="link">quote form</Link> is fastest because it asks for what we need to answer. You can also <Link href="/request-samples" className="link">request samples</Link> or <Link href="/get-quote?type=bid" className="link">invite us to bid</Link>.</>} />
+      <Wrap className="py-12">
+      <div className="prose max-w-3xl">
         <p>For anything else, email <a href={`mailto:${site.email}`}>{site.email}</a>.{site.phone && <> Phone: <a href={`tel:${site.phone.replace(/[^+\d]/g, "")}`}>{site.phone}</a>.</>}</p>
-        <h2>Which form to use</h2>
+        <H2 icon="clipboard-list">Which form to use</H2>
         <div className="table-wrap" tabIndex={0} role="region" aria-label="Which form to use">
           <table>
             <thead><tr><th scope="col">You need</th><th scope="col">Go to</th><th scope="col">Have ready</th></tr></thead>
@@ -31,7 +31,7 @@ export default function Page() {
             </tbody>
           </table>
         </div>
-        <h2>Useful attachments</h2>
+        <H2 icon="image">Useful attachments</H2>
         <ul>
           <li>A photo of your current box, open and flat</li>
           <li>The label from a bundle or carton</li>
@@ -40,6 +40,7 @@ export default function Page() {
         </ul>
         <p>If an order is in progress, put the order number or container number in the subject line. For what we do and how we work, see <Link href="/about">about us</Link>.</p>
       </div>
-    </Wrap>
+      </Wrap>
+    </>
   );
 }

@@ -1,10 +1,14 @@
 import Link from "next/link";
+import { ContainerChart } from "@/components/ContainerChart";
 import { Dieline } from "@/components/Dieline";
-import { FaqList, PageList, QuoteBand, Wrap } from "@/components/ui";
+import { Icon, IconTile } from "@/components/Icon";
+import { Photo } from "@/components/Photo";
+import { FaqList, IconLinks, PageList, PhotoCards, QuoteBand, Wrap } from "@/components/ui";
 import { JsonLd } from "@/components/JsonLd";
 import { getPage, type Page } from "@/lib/content";
-import { perContainer, pizzaBox } from "@/lib/landed-cost";
+import type { IconName } from "@/lib/icons";
 import { staticPage } from "@/lib/pages";
+import type { PhotoName } from "@/lib/photos";
 import { aboutUs, meta, pageGraph } from "@/lib/seo";
 
 const page = staticPage("/");
@@ -17,7 +21,17 @@ const faqs = [
   { q: "Can you act as a second supplier?", a: "Yes. We can approve your box now and hold a reserve in New Jersey, so you have stock when your main supplier is late." },
 ];
 const pick = (...paths: string[]) => paths.map(getPage).filter((p): p is Page => !!p);
-const n = (x: number) => x.toLocaleString("en-US");
+const facts: [IconName, string, string][] = [
+  ["ruler", "8 to 20 inch boxes", "Mixed in one container"],
+  ["palette", "Plain or your print", "Kraft, white or full color"],
+  ["ship-cargo", "NY/NJ and Florida", "Direct container delivery"],
+  ["warehouse", "New Jersey stock", "Pallets when you need them"],
+];
+const ways: { photo: PhotoName; title: string; text: string; href: string; cta: string }[] = [
+  { photo: "port-aerial", title: "Direct container", text: "The lowest price per box. You plan ahead, receive a full container and use your own space.", href: "/ports", cta: "Compare US ports" },
+  { photo: "carton-warehouse", title: "Pallets from New Jersey", text: "You pay more per box and wait for a truck, not a ship. We handle import, storage and release.", href: "/new-jersey-stock-program", cta: "How the stock program works" },
+  { photo: "truck", title: "Backup supply", text: "Keep your current supplier. Hold a reserve with us for the week a delivery does not arrive.", href: "/backup-pizza-box-supplier", cta: "Set up a reserve" },
+];
 
 export default function Home() {
   return (
@@ -33,54 +47,69 @@ export default function Home() {
               <Link href="/landed-cost-calculator" className="btn btn-line">Calculate landed cost</Link>
             </div>
           </div>
-          <Dieline />
+          <Photo name="kitchen-open-box" priority sizes="(min-width: 1024px) 540px, 92vw" />
+        </Wrap>
+      </section>
+
+      <section className="border-b border-line">
+        <Wrap>
+          <ul className="grid grid-cols-2 gap-x-6 gap-y-5 py-7 lg:grid-cols-4">
+            {facts.map(([icon, title, text]) => (
+              <li key={title} className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                <IconTile name={icon} />
+                <span><span className="block font-bold leading-snug">{title}</span><span className="text-sm text-soft">{text}</span></span>
+              </li>
+            ))}
+          </ul>
         </Wrap>
       </section>
 
       <Wrap className="py-14 md:py-20">
-        <div className="grid gap-8 lg:grid-cols-[1fr_1.7fr] lg:gap-14">
-          <div>
-            <h2 className="text-3xl font-extrabold md:text-4xl">What one container holds</h2>
-            <p className="mt-4 leading-relaxed text-soft">The number of boxes in a 40 ft container sets the freight on each one. E-flute is thinner, so almost twice as many fit.</p>
-            <p className="mt-4"><Link href="/sizes" className="link font-semibold">See every size from 8 to 20 inches</Link></p>
-          </div>
-          <div className="table-wrap !mt-0" tabIndex={0} role="region" aria-label="Boxes per container">
-            <table>
-              <thead><tr><th scope="col">Box</th><th scope="col">B-flute</th><th scope="col">Freight per box*</th><th scope="col">E-flute</th><th scope="col">Freight per box*</th></tr></thead>
-              <tbody>
-                {[12, 14, 16, 18].map((s) => {
-                  const b = perContainer(pizzaBox(s, "B")), e = perContainer(pizzaBox(s, "E"));
-                  return <tr key={s}><th scope="row"><Link className="link" href={`/sizes/${s}-inch`}>{s} inch</Link></th><td>{n(b)}</td><td>{((2505 / b) * 100).toFixed(1)}¢</td><td>{n(e)}</td><td>{((2505 / e) * 100).toFixed(1)}¢</td></tr>;
-                })}
-              </tbody>
-            </table>
-            <p className="py-3 text-sm text-soft">*At $2,505 for a 40 ft container from Piraeus to New York, listed in December 2026. Estimated counts, floor-loaded.</p>
-          </div>
+        <h2 className="text-3xl font-extrabold md:text-4xl">Three ways to buy</h2>
+        <div className="mt-8 grid gap-10 md:grid-cols-3 md:gap-7">
+          {ways.map(({ photo, title, text, href, cta }) => (
+            <div key={title}>
+              <Photo name={photo} sizes="(min-width: 768px) 350px, 92vw" className="aspect-[3/2]" />
+              <h3 className="mt-5 text-xl font-bold">{title}</h3>
+              <p className="mt-2 leading-relaxed text-soft">{text}</p>
+              <Link href={href} className="link mt-3 inline-block font-semibold">{cta}</Link>
+            </div>
+          ))}
         </div>
       </Wrap>
 
-      <section className="border-y border-line">
+      <section className="border-t border-line">
         <Wrap className="py-14 md:py-20">
-          <h2 className="text-3xl font-extrabold md:text-4xl">Three ways to buy</h2>
-          <div className="mt-8 grid gap-10 md:grid-cols-3">
-            {[
-              ["Direct container", "The lowest price per box. You plan ahead, receive a full container and use your own space.", "/ports", "Compare US ports"],
-              ["Pallets from New Jersey", "You pay more per box and wait for a truck, not a ship. We handle import, storage and release.", "/new-jersey-stock-program", "How the stock program works"],
-              ["Backup supply", "Keep your current supplier. Hold a reserve with us for the week a delivery does not arrive.", "/backup-pizza-box-supplier", "Set up a reserve"],
-            ].map(([t, d, href, cta]) => (
-              <div key={t} className="border-t-4 border-kraft pt-5">
-                <h3 className="text-xl font-bold">{t}</h3>
-                <p className="mt-2 leading-relaxed text-soft">{d}</p>
-                <Link href={href} className="link mt-3 inline-block font-semibold">{cta}</Link>
-              </div>
-            ))}
-          </div>
+          <h2 className="mb-8 text-3xl font-extrabold md:text-4xl">Boxes we supply</h2>
+          <PhotoCards pages={pick("/custom-printed-pizza-boxes", "/corrugated-pizza-boxes", "/kraft-pizza-boxes", "/white-pizza-boxes", "/produce-boxes", "/seedling-boxes")} />
+          <p className="mt-9 leading-relaxed">Also: <Link href="/private-label-pizza-boxes" className="link">private label</Link>, <Link href="/rsc-boxes" className="link">shipping cartons</Link> and <Link href="/wholesale-paper" className="link">wholesale paper</Link>.</p>
         </Wrap>
       </section>
+
+      <section className="bg-board">
+        <Wrap className="grid items-center gap-10 py-14 md:py-20 lg:grid-cols-[1fr_1.5fr] lg:gap-14">
+          <div>
+            <h2 className="text-3xl font-extrabold md:text-4xl">Your size, your print</h2>
+            <p className="mt-4 leading-relaxed text-soft">Send your artwork or a box you use today. We match the size, board and print, then you approve a sample.</p>
+            <p className="mt-4"><Link href="/guides/custom-printing-guide" className="link font-semibold">How to prepare artwork</Link></p>
+          </div>
+          <Dieline />
+        </Wrap>
+      </section>
+
+      <Wrap className="grid items-center gap-8 py-14 md:py-20 lg:grid-cols-[1fr_1.5fr] lg:gap-14">
+        <div>
+          <h2 className="text-3xl font-extrabold md:text-4xl">What one container holds</h2>
+          <p className="mt-4 leading-relaxed text-soft">The more boxes fit, the less freight each one carries. E-flute is thinner, so almost twice as many fit.</p>
+          <p className="mt-4"><Link href="/sizes" className="link font-semibold">See every size from 8 to 20 inches</Link></p>
+        </div>
+        <ContainerChart />
+      </Wrap>
 
       <section className="on-dark bg-night text-white">
         <Wrap className="grid gap-10 py-14 md:grid-cols-2 md:gap-14 md:py-20">
           <div>
+            <Icon name="clipboard-list" size={34} className="mb-3 text-kraft" />
             <h2 className="text-3xl font-extrabold">Comparing vendors this year?</h2>
             <p className="mt-3 leading-relaxed text-white/80">Invite us to your annual bid as a main or alternate vendor. No RFP document yet? Start with our free Excel template.</p>
             <div className="mt-6 flex flex-wrap gap-3">
@@ -89,17 +118,13 @@ export default function Home() {
             </div>
           </div>
           <div>
+            <Icon name="package-open" size={34} className="mb-3 text-kraft" />
             <h2 className="text-3xl font-extrabold">Test the box first</h2>
             <p className="mt-3 leading-relaxed text-white/80">Choose sizes, board and print. Fold them, fill them and send them on a real delivery before you talk about volume.</p>
             <Link href="/request-samples" className="btn btn-line mt-6">Request samples</Link>
           </div>
         </Wrap>
       </section>
-
-      <Wrap className="py-14 md:py-20">
-        <h2 className="mb-6 text-3xl font-extrabold md:text-4xl">Boxes we supply</h2>
-        <PageList pages={pick("/custom-printed-pizza-boxes", "/corrugated-pizza-boxes", "/white-pizza-boxes", "/kraft-pizza-boxes", "/private-label-pizza-boxes", "/produce-boxes", "/seedling-boxes", "/wholesale-paper")} />
-      </Wrap>
 
       <section className="bg-board">
         <Wrap className="grid gap-8 py-14 md:py-20 lg:grid-cols-[1fr_1.7fr] lg:gap-14">
@@ -117,7 +142,7 @@ export default function Home() {
                 <tr><th scope="row">China</th><td>37.5%</td><td>Open</td><td>about $7,386</td></tr>
               </tbody>
             </table>
-            <p className="py-3 text-sm text-soft">Public listings, USTR and Commerce notices as of December 23, 2026. <Link className="link" href="/guides/importing-pizza-boxes-to-the-us">Sources and details</Link></p>
+            <p className="border-t border-line px-4 py-3 text-sm text-soft">Public listings, USTR and Commerce notices as of December 23, 2026. <Link className="link" href="/guides/importing-pizza-boxes-to-the-us">Sources and details</Link></p>
           </div>
         </Wrap>
       </section>
@@ -127,7 +152,7 @@ export default function Home() {
         <p className="mb-6 max-w-2xl leading-relaxed text-soft">US factory prices for corrugated boxes rose 15.3% in the year to November 2026. Follow prices, trade duties and the shows where buyers meet suppliers.</p>
         <PageList pages={pick("/guides/pizza-box-price-index", "/guides/pizza-box-antidumping-case", "/compare/turkey-vs-greece-pizza-boxes", "/guides/pizza-packaging-trade-shows-2027")} />
         <h2 className="mb-6 mt-16 text-3xl font-extrabold md:text-4xl">Guides for buyers</h2>
-        <PageList pages={pick("/guides/where-to-buy-pizza-boxes", "/guides/pizza-chain-packaging-spec", "/guides/how-many-pizza-boxes-fit-in-a-container", "/guides/pizza-box-cost", "/guides/food-safety-fda-pfas", "/guides/history-of-the-pizza-box")} />
+        <IconLinks pages={pick("/guides/where-to-buy-pizza-boxes", "/guides/pizza-chain-packaging-spec", "/guides/how-many-pizza-boxes-fit-in-a-container", "/guides/pizza-box-cost", "/guides/food-safety-fda-pfas", "/guides/history-of-the-pizza-box")} />
         <h2 className="mb-6 mt-16 text-3xl font-extrabold md:text-4xl">Common questions</h2>
         <FaqList faqs={faqs} />
         <p className="mt-5"><Link href="/faq" className="link font-semibold">Read all questions</Link></p>

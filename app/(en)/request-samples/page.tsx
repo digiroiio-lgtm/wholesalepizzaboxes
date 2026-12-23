@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
+import { Photo } from "@/components/Photo";
 import { QuoteForm } from "@/components/QuoteForm";
 import { Breadcrumbs, FaqList, Wrap } from "@/components/ui";
 import { staticPage } from "@/lib/pages";
@@ -25,10 +26,11 @@ export default function Page() {
       <p className="mt-4 max-w-2xl text-lg text-soft">For chains, wholesalers and distributors comparing a new vendor. Choose the sizes and types you want to test. You can ask for a price or a bid in the same form.</p>
       <div className="mt-10 grid gap-12 lg:grid-cols-[1.8fr_1fr]">
         <QuoteForm email={site.email} start="samples" />
-        <aside className="space-y-8 self-start border-t-4 border-kraft pt-5">
+        <aside className="space-y-8 self-start rounded-xl bg-board p-6">
+          <Photo name="kraft-stacks" sizes="(min-width: 1024px) 320px, 88vw" className="aspect-[3/2]" />
           <div>
             <h2 className="text-xl font-bold">What happens next</h2>
-            <ol className="mt-3 list-decimal space-y-3 pl-5 text-soft">
+            <ol className="steps mt-5 text-soft">
               <li>We check your request against what we can supply.</li>
               <li>We confirm the samples, any cost and a shipping date by email.</li>
               <li>Each sample is labeled with size, flute, board and country of manufacture.</li>

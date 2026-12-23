@@ -20,6 +20,7 @@ export function Footer({ lang }: { lang: Lang }) {
             </ul>
           </nav>
         ))}
+        <p className="border-t border-line pt-5 text-sm text-soft md:col-span-full">{translate(lang)("Photos are stock images from Pexels, used as illustration.")}</p>
       </div>
     </footer>
   );

@@ -20,6 +20,7 @@ const dictionary: Record<Exclude<Lang, "en">, Record<string, string>> = {
     "Get a landed price for your boxes": "Reciba el precio de sus cajas puestas en destino",
     "Send sizes, monthly quantity and your port or ZIP code. You get the price with freight and duty shown separately.": "Envíe medidas, cantidad mensual y su puerto o código postal. Recibirá el precio con flete y aranceles por separado.",
     "Corrugated packaging from Türkiye and Europe, delivered to US East Coast ports.": "Empaques de cartón corrugado de Turquía y Europa, entregados en puertos de la costa este de EE. UU.",
+    "Photos are stock images from Pexels, used as illustration.": "Las fotos son imágenes de archivo de Pexels, usadas como ilustración.",
     // Request form
     "What should we send you?": "¿Qué le enviamos?", "You can choose more than one.": "Puede elegir más de una opción.",
     "A price quote": "Una cotización", Samples: "Muestras", "A bid for our RFP or annual tender": "Una oferta para nuestra licitación anual",
