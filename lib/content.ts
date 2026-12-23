@@ -2,15 +2,21 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { Marked } from "marked";
+import { langOf, locales, type Lang } from "./i18n.ts";
+import { slugify } from "./text.ts";
 
 /**
  * Every page under /content is a Markdown file; its path is its URL.
  * content/guides/b-flute-vs-e-flute.md -> /guides/b-flute-vs-e-flute
+ * content/es/index.md -> /es
  */
 export type Faq = { q: string; a: string };
 export type PageType = "product" | "hub" | "guide" | "service" | "page";
 export type Page = {
   path: string;
+  lang: Lang;
+  /** The English page this one translates. Sets hreflang and the language link. */
+  translationOf?: string;
   type: PageType;
   /** <title>, kept under 60 characters */
   title: string;
@@ -36,7 +42,6 @@ export type Page = {
 };
 
 const ROOT = path.join(process.cwd(), "content");
-export const slugify = (s: string) => s.toLowerCase().replace(/&[a-z]+;|<[^>]+>/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 function files(dir: string): string[] {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
@@ -61,24 +66,30 @@ function load(file: string): Page {
     },
   });
   const html = marked.parse(content, { async: false });
-  const url = "/" + path.relative(ROOT, file).replace(/\\/g, "/").replace(/\.md$/, "");
+  const url = "/" + path.relative(ROOT, file).replace(/\\/g, "/").replace(/(\/index)?\.md$/, "");
   return {
     order: 50, faqs: [], related: [], sources: [], label: data.h1, published: "2026-12-23", updated: "2026-12-23", type: "page",
-    ...data, path: url, html, toc,
+    ...data, path: url, lang: langOf(url), html, toc,
   } as unknown as Page;
 }
 
 let cache: Page[] | undefined;
-export function allPages(): Page[] {
+/** Pages of one language. */
+export const allPages = (lang: Lang = "en") => everyPage().filter((p) => p.lang === lang);
+function everyPage(): Page[] {
   if (!cache || process.env.NODE_ENV === "development") cache = files(ROOT).map(load).sort((a, b) => a.order - b.order || a.path.localeCompare(b.path));
   return cache;
 }
-export const getPage = (p: string) => allPages().find((x) => x.path === p);
+export const getPage = (p: string) => everyPage().find((x) => x.path === p);
 export function childrenOf(page: Page): Page[] {
   if (!page.children) return [];
-  return page.children.flatMap((c) => (c.endsWith("/") ? allPages().filter((p) => p.path.startsWith(c)) : allPages().filter((p) => p.path === c)));
+  const pages = allPages(page.lang);
+  return page.children.flatMap((c) => pages.filter((p) => (c.endsWith("/") ? p.path.startsWith(c) : p.path === c)));
 }
+const homeLabel: Record<Lang, string> = { en: "Home", es: "Inicio" };
 export function crumbs(page: Page): { label: string; path: string }[] {
+  const home = locales[page.lang].home;
+  if (page.path === home) return [];
   const out = [{ label: page.label, path: page.path }];
   let cur = page;
   while (cur.parent) {
@@ -87,5 +98,5 @@ export function crumbs(page: Page): { label: string; path: string }[] {
     out.unshift({ label: up.label, path: up.path });
     cur = up;
   }
-  return [{ label: "Home", path: "/" }, ...out];
+  return [{ label: homeLabel[page.lang], path: home }, ...out];
 }

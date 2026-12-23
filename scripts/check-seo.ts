@@ -1,13 +1,24 @@
 /** Checks content rules that search engines and visitors notice. Run: npm run check:seo */
 import { allPages, childrenOf } from "../lib/content.ts";
+import { langs } from "../lib/i18n.ts";
+import { staticPages } from "../lib/pages.ts";
+import { routes } from "../lib/routes.ts";
 
-const fixed = ["/", "/landed-cost-calculator", "/get-quote", "/request-samples", "/pizza-box-rfp-template.xlsx", "/faq", "/about", "/contact", "/privacy"];
-const pages = allPages();
-const known = new Set([...fixed, ...pages.map((p) => p.path)]);
+const pages = langs.flatMap((l) => allPages(l));
+const known = new Set(["/pizza-box-rfp-template.xlsx", ...staticPages.map((p) => p.path), ...pages.map((p) => p.path)]);
 const errors: string[] = [];
 const seen = new Map<string, string>();
 const questions = new Map<string, string>();
 const reachable = new Set(pages.flatMap((p) => childrenOf(p).map((c) => c.path)));
+
+for (const p of staticPages) for (const v of [`title:${p.title}`, `h1:${p.h1}`, `description:${p.description}`]) seen.set(v, p.path);
+const translated = new Map<string, string>();
+for (const r of routes()) if (r.translationOf) {
+  const key = `${r.lang}:${r.translationOf}`;
+  if (!known.has(r.translationOf)) errors.push(`${r.path}: translationOf points to missing page ${r.translationOf}`);
+  if (translated.has(key)) errors.push(`${r.path}: ${r.translationOf} is already translated by ${translated.get(key)}`);
+  translated.set(key, r.path);
+}
 
 for (const p of pages) {
   const err = (m: string) => errors.push(`${p.path}: ${m}`);

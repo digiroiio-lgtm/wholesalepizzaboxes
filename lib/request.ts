@@ -42,6 +42,7 @@ export const fields: Field[] = [
   { key: "phone", label: "Phone" },
   { key: "role", label: "Type of business", required: true },
   { key: "message", label: "Message" },
+  { key: "lang", label: "Page language" },
 ];
 export const applies = (f: Field, chosen: Need[]) => !f.for || f.for.some((n) => chosen.includes(n));
 

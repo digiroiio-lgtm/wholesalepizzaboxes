@@ -9,6 +9,7 @@ export function GET() {
     `# ${site.name}\n\n> ${site.description}\n\nContact: ${site.email}\nQuote form: ${site.url}/get-quote\nSample request: ${site.url}/request-samples\nInvite us to bid: ${site.url}/get-quote?type=bid\nLanded cost calculator: ${site.url}/landed-cost-calculator\n`,
     group("Products", (_, t) => t === "product"), group("Supply and ports", (p, t) => t === "service" && !p.startsWith("/industries")),
     group("Who we supply", (p) => p.startsWith("/industries/")), group("Guides and comparisons", (_, t) => t === "guide"),
+    `## En español\n\n${allPages("es").map((p) => `- [${p.label}](${site.url}${p.path}): ${p.answer}`).join("\n")}\n`,
   ].join("\n");
   return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }

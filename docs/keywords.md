@@ -50,3 +50,15 @@ Ask ChatGPT, Gemini, Perplexity and Google AI Mode. Note whether the site is nam
 12. What should a pizza box RFP include?
 13. Where can I request pizza box samples for a restaurant chain?
 14. Wholesale seedling and produce boxes imported to Florida
+
+## Spanish pages
+
+| Search | Page |
+|---|---|
+| cajas para pizza al por mayor, cajas para pizza mayoreo USA | `/es` |
+| cajas para pizza, cajas de carton para pizza | `/es/cajas-para-pizza` |
+| medidas de cajas para pizza, cuanto mide una caja de pizza | `/es/medidas-de-cajas-para-pizza` |
+| cajas para pizza personalizadas | `/es/cajas-para-pizza-personalizadas` |
+| cuanto cuesta una caja para pizza, precio | `/es/precio-de-cajas-para-pizza` |
+| importar cajas para pizza, aranceles | `/es/importar-cajas-para-pizza` |
+| proveedor de cajas para pizza | `/es/proveedor-de-cajas-para-pizza` |
