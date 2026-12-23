@@ -123,8 +123,11 @@ export default function Home() {
       </section>
 
       <Wrap className="py-14 md:py-20">
-        <h2 className="mb-6 text-3xl font-extrabold md:text-4xl">Guides for buyers</h2>
-        <PageList pages={pick("/guides/where-to-buy-pizza-boxes", "/guides/pizza-chain-packaging-spec", "/guides/pizza-box-antidumping-case", "/guides/pizza-box-cost", "/guides/food-safety-fda-pfas", "/guides/history-of-the-pizza-box")} />
+        <h2 className="mb-3 text-3xl font-extrabold md:text-4xl">Pizza box market watch</h2>
+        <p className="mb-6 max-w-2xl leading-relaxed text-soft">US factory prices for corrugated boxes rose 15.3% in the year to November 2026. Follow prices, trade duties and the shows where buyers meet suppliers.</p>
+        <PageList pages={pick("/guides/pizza-box-price-index", "/guides/pizza-box-antidumping-case", "/compare/turkey-vs-greece-pizza-boxes", "/guides/pizza-packaging-trade-shows-2027")} />
+        <h2 className="mb-6 mt-16 text-3xl font-extrabold md:text-4xl">Guides for buyers</h2>
+        <PageList pages={pick("/guides/where-to-buy-pizza-boxes", "/guides/pizza-chain-packaging-spec", "/guides/how-many-pizza-boxes-fit-in-a-container", "/guides/pizza-box-cost", "/guides/food-safety-fda-pfas", "/guides/history-of-the-pizza-box")} />
         <h2 className="mb-6 mt-16 text-3xl font-extrabold md:text-4xl">Common questions</h2>
         <FaqList faqs={faqs} />
         <p className="mt-5"><Link href="/faq" className="link font-semibold">Read all questions</Link></p>

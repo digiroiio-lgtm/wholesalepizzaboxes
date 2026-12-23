@@ -14,6 +14,10 @@ No search volumes are recorded yet.
 | how much does a pizza box cost wholesale, price of a 12-inch pizza box | `/guides/pizza-box-cost` |
 | where to buy cardboard pizza boxes, near me, amazon, walmart, best, cheap, wholesale pizza supplies | `/guides/where-to-buy-pizza-boxes` |
 | pizza box antidumping, pizza box tariff Turkey, AD/CVD pizza boxes | `/guides/pizza-box-antidumping-case` |
+| pizza box price index, corrugated box prices 2027, cardboard price increase | `/guides/pizza-box-price-index` |
+| how many pizza boxes fit in a 40 ft container | `/guides/how-many-pizza-boxes-fit-in-a-container` |
+| pizza box manufacturers Turkey vs Greece | `/compare/turkey-vs-greece-pizza-boxes` |
+| Pizza Expo 2027 packaging suppliers | `/guides/pizza-packaging-trade-shows-2027` |
 | pizza box vendor, pizza box vendors, alternate pizza box supplier, pizza box tender | `/pizza-box-vendor` |
 | pizza box RFP, packaging RFP template, vendor scorecard, bid sheet | `/guides/pizza-box-rfp-template` |
 | pizza box samples, sample pizza boxes for wholesale | `/request-samples` |

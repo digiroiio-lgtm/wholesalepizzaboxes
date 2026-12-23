@@ -41,6 +41,8 @@ One 40 ft high-cube of 16 inch B-flute boxes from Piraeus, Greece to Newark. The
 
 Freight here is 15% of the total. With E-flute it roughly halves per box.
 
+US box prices rose 15.3% in the year to November 2026. The [price index](/guides/pizza-box-price-index) shows the monthly figures.
+
 ## Five levers, strongest first
 
 1. **Boxes per container.** Flute choice moves freight more than any negotiation.

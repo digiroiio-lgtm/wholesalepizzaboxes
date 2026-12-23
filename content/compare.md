@@ -15,6 +15,7 @@ related: [/landed-cost-calculator, /guides, /sizes, /pizza-boxes]
 | You are deciding | Read | Short answer |
 |---|---|---|
 | Where the box is made | [Türkiye vs China](/compare/turkey-vs-china-pizza-boxes) | Türkiye today, with an EU plant as the safer plan |
+| Two nearby origins | [Türkiye vs Greece](/compare/turkey-vs-greece-pizza-boxes) | Greece for pizza boxes while the case is open |
 | Import or buy in the US | [Import vs domestic](/compare/import-vs-domestic-pizza-boxes) | Domestic for speed, import for steady volume |
 | Brown or white board | [Kraft vs white](/compare/kraft-vs-white-pizza-boxes) | Kraft, unless brand color must be exact |
 | Thick or thin board | [B-flute vs E-flute](/guides/b-flute-vs-e-flute) | B for long delivery, E for freight savings |

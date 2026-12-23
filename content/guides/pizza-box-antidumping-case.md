@@ -66,6 +66,6 @@ Take a 16 inch box with a $0.30 factory price in Türkiye. It lands at about $0.
 3. **Approve a second origin now.** Sampling and approval take weeks. Start before a decision, not after it.
 4. **Write the risk into the contract.** State who pays a new duty, and when either side may cancel.
 
-We quote [EU-made boxes](/sourcing/europe) against your current specification, so you can compare before you need to switch.
+Our [Türkiye and Greece comparison](/compare/turkey-vs-greece-pizza-boxes) shows the factory price at which each origin wins. We quote [EU-made boxes](/sourcing/europe) against your current specification, so you can compare before you need to switch.
 
 *This page is general information, not legal or customs advice.*
