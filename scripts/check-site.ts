@@ -37,7 +37,7 @@ for (const r of all) {
   const title = tag(/<title>([^<]*)<\/title>/), description = property("description");
   if (!title || title.length > 60) err(`title is ${title.length} characters`);
   if (description.length < 90 || description.length > 160) err(`description is ${description.length} characters`);
-  is("lang", html.match(/<html lang="([^"]+)"/)?.[1] ?? "", locales[r.lang].htmlLang);
+  is("lang", html.match(/<html\b[^>]*?\slang="([^"]+)"/)?.[1] ?? "", locales[r.lang].htmlLang);
   is("canonical", tag(/<link rel="canonical" href="([^"]+)"/), abs(r.path));
   if (/noindex/.test(property("robots"))) err("is noindex but in the sitemap");
   const alternates = Object.fromEntries([...head.matchAll(/<link rel="alternate" hrefLang="([^"]+)" href="([^"]+)"/gi)].map((m) => [m[1], m[2]]));
