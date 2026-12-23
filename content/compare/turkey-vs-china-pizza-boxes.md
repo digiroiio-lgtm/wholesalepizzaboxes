@@ -6,9 +6,11 @@ label: Türkiye vs China
 title: "Turkey vs China for Pizza Boxes: Tariff & Freight in 2026"
 h1: "Pizza boxes from Türkiye or China?"
 description: "Turkey vs China for pizza box sourcing: 12.5% against 37.5% duty, Mediterranean against Asian freight rates, and a worked cost comparison."
-answer: "For US East Coast buyers, Türkiye has the advantage in December 2026. Boxes from Türkiye carry a 12.5% tariff against a combined 37.5% from China, and a 40 ft container to New York was listed at about $3,500 against roughly $7,400."
-related: [/sourcing/turkey, /sourcing/europe, /landed-cost-calculator, /guides/importing-pizza-boxes-to-the-us]
+answer: "On today's costs Türkiye beats China for the US East Coast, with 12.5% duty against 37.5% and about half the freight. But pizza boxes from both countries are under US antidumping investigation. For a program starting in 2027, compare both with an EU origin, which is outside the case."
+related: [/guides/pizza-box-antidumping-case, /sourcing/turkey, /sourcing/europe, /landed-cost-calculator, /guides/importing-pizza-boxes-to-the-us]
 sources:
+  - label: "Commerce: antidumping investigations on pizza boxes (October 26, 2026)"
+    url: "https://public-inspection.federalregister.gov/2026-21783.pdf"
   - label: "USTR notice of action, 91 FR 47318 (July 28, 2026)"
     url: "https://www.govinfo.gov/content/pkg/FR-2026-07-28/html/2026-15181.htm"
   - label: "HTS 4819.10.00 from China, duty lines"
@@ -27,6 +29,8 @@ faqs:
 | | Türkiye | China |
 |---|---|---|
 | Added US tariff | 12.5% | 25% + 12.5% |
+| Alleged dumping margin | 51.27% to 92.81% | 97.71% to 297.26% |
+| Subsidy investigation | Yes | No |
 | 40 ft to New York, Dec 2026 | $2,721 to $3,472 | about $7,386 |
 | 40 ft to US East Coast index | n/a | about $8,341 |
 | Listed ocean transit to New York | 17 to 41 days | Usually around a month or more |
@@ -45,6 +49,16 @@ Sixteen-inch B-flute, 39,100 per container, delivered to a warehouse near Newark
 | **Landed** | **$0.460** | **$0.566** |
 
 China starts five cents cheaper and lands about eleven cents dearer.
+
+## With the lowest alleged dumping rate added
+
+| Per box | Türkiye | China |
+|---|---|---|
+| Landed today | $0.460 | $0.566 |
+| Lowest alleged rate on the factory price | $0.154 | $0.244 |
+| **Possible landed cost** | **$0.614** | **$0.810** |
+
+This is a stress test, not a forecast. The first decisions are due on February 26, 2027. The same $0.30 box made in Greece would land at about $0.43 today, though European factory prices are usually higher.
 
 ## What could change this
 

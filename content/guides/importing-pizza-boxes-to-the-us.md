@@ -6,9 +6,11 @@ label: Importing pizza boxes to the US
 title: "How to Import Pizza Boxes to the US: Duty, HTS & Steps"
 h1: "How to import pizza boxes to the United States"
 description: "HTS code, December 2026 duty rates by country, customs fees, documents and a step-by-step process for importing corrugated pizza boxes."
-answer: "Corrugated pizza boxes are normally classified under HTS 4819.10.00, which has a free general duty rate. Section 301 tariffs apply on top: 12.5% for Türkiye, 10% for the EU and a combined 37.5% for China as of December 2026."
-related: [/sourcing/turkey, /guides/demurrage-and-detention, /landed-cost-calculator, /ports]
+answer: "Corrugated pizza boxes are normally classified under HTS 4819.10.00, which has a free general duty rate. Section 301 tariffs apply on top: 12.5% for Türkiye, 10% for the EU and a combined 37.5% for China as of December 2026. Pizza boxes from Türkiye, China and Malaysia also face an open antidumping case that could add much more in early 2027."
+related: [/guides/pizza-box-antidumping-case, /sourcing/turkey, /guides/demurrage-and-detention, /landed-cost-calculator, /ports]
 sources:
+  - label: "Commerce: antidumping investigations on pizza boxes (October 26, 2026)"
+    url: "https://public-inspection.federalregister.gov/2026-21783.pdf"
   - label: "USTR notice of action, 91 FR 47318 (July 28, 2026)"
     url: "https://www.govinfo.gov/content/pkg/FR-2026-07-28/html/2026-15181.htm"
   - label: "CBP customs user fees for fiscal year 2027"
@@ -26,14 +28,18 @@ faqs:
 
 ## Duty by origin, December 2026
 
-| Made in | General rate | Added Section 301 | Total |
-|---|---|---|---|
-| Türkiye | Free | 12.5% | 12.5% |
-| EU (Greece, Italy and others) | Free | 10% | 10% |
-| Egypt | Free | 12.5% | 12.5% |
-| China | Free | 25% + 12.5% | 37.5% |
+| Made in | General rate | Added Section 301 | Total today | Open trade case |
+|---|---|---|---|---|
+| Türkiye | Free | 12.5% | 12.5% | Yes |
+| EU (Greece, Italy and others) | Free | 10% | 10% | No |
+| Egypt | Free | 12.5% | 12.5% | No |
+| China | Free | 25% + 12.5% | 37.5% | Yes |
 
 Duty follows the country where the boxes are made, not where they are shipped from. Rates changed twice in 2026. On December 3, 2026 USTR proposed a separate action that could bring EU goods to 15% and add up to 20% on China, net of some existing tariffs. Check on the day you order and again before arrival.
+
+## The antidumping case can outweigh all of this
+
+The US is investigating pizza boxes from Türkiye, China and Malaysia. The lowest dumping rate alleged for Türkiye is 51.27%, and preliminary decisions are due from February 26, 2027. Read the [open US trade case](/guides/pizza-box-antidumping-case) guide before you order from those countries.
 
 ## Customs fees
 

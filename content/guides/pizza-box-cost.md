@@ -6,7 +6,7 @@ label: What a pizza box costs
 title: "How Much Does a Pizza Box Cost Wholesale? 2026 Prices"
 h1: "How much does a pizza box cost wholesale?"
 description: "Wholesale pizza box prices per box for 12 and 16 inch sizes in 2026, a worked landed-cost example, and five ways to lower the cost."
-answer: "In December 2026, US online listings ran from about $0.34 to $0.82 for a 12 inch box and from $0.40 to over $1.00 for a 16 inch box, sold by the bundle. A container import adds roughly 5 to 9 cents of ocean freight per box, plus duty and local costs."
+answer: "In December 2026, US online listings ran from about $0.34 to $0.82 for a 12 inch box and from $0.40 to over $1.00 for a 16 inch box, sold by the bundle. A container import adds roughly 3 to 9 cents of ocean freight per box, plus duty and local costs."
 related: [/guides/where-to-buy-pizza-boxes, /landed-cost-calculator, /guides/b-flute-vs-e-flute, /guides/commodity-vs-value-added-boxes, /guides/importing-pizza-boxes-to-the-us]
 sources:
   - label: "WebstaurantStore: 12 in. white pizza box, bulk pack"
@@ -28,18 +28,18 @@ faqs:
 
 ## A worked example
 
-One 40 ft high-cube of 16 inch B-flute boxes from Istanbul to Newark. The factory price of $0.30 is an example, not an offer.
+One 40 ft high-cube of 16 inch B-flute boxes from Piraeus, Greece to Newark. The factory price of $0.30 is an example, not an offer.
 
 | Line | Per container | Per box |
 |---|---|---|
 | Goods, 39,100 boxes at $0.30 | $11,730 | $0.300 |
-| Ocean freight | $3,472 | $0.089 |
-| Duty at 12.5% | $1,466 | $0.038 |
+| Ocean freight | $2,505 | $0.064 |
+| Duty at 10%, EU origin | $1,173 | $0.030 |
 | Customs fees and broker | $405 | $0.010 |
 | Truck to warehouse | $900 | $0.023 |
-| **Landed** | **$17,974** | **$0.460** |
+| **Landed** | **$16,713** | **$0.427** |
 
-Freight here is 19% of the total. With E-flute it roughly halves per box.
+Freight here is 15% of the total. With E-flute it roughly halves per box.
 
 ## Five levers, strongest first
 
@@ -51,6 +51,7 @@ Freight here is 19% of the total. With E-flute it roughly halves per box.
 
 ## The costs people forget
 
+- A new duty after you order, as in the [open US trade case](/guides/pizza-box-antidumping-case) on boxes from Türkiye, China and Malaysia
 - Demurrage when the warehouse is not ready
 - Quantity tolerance, usually up to 10% either way
 - Storage for a container you will use over five months

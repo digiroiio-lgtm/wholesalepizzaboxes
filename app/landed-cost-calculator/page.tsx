@@ -11,6 +11,7 @@ export const metadata = meta({ title: "Landed Cost Calculator: Boxes to US Ports
 
 const trail = [{ label: "Home", path: "/" }, { label: "Landed cost calculator", path }];
 const faqs = [
+  { q: "Does the calculator include antidumping duty?", a: "No rate has been set yet. For pizza boxes from Türkiye and China the result shows a separate warning with the lowest rate alleged in the US case, so you can see the risk." },
   { q: "How is landed cost calculated?", a: "Landed cost is goods plus ocean freight, duty, customs fees, port charges and inland trucking. Divide the total by the number of boxes to get the landed cost per box." },
   { q: "Are the freight rates live?", a: "No. They are public listings from the date shown on the page. Rates change weekly and usually exclude terminal charges and surcharges, so replace them with your forwarder's quote before you decide." },
   { q: "How is demurrage worked out?", a: "We use one carrier's 2026 import tariff for every port so they can be compared: four free days, then a daily charge that rises in steps. New York/New Jersey starts at $370 a day and the other ports at $295." },
@@ -35,6 +36,7 @@ export default function Page() {
             <li>Trucking differences between ports, unless you change the figure</li>
             <li>Customs exams, detention on the empty container and insurance</li>
             <li>Tariff changes after the date shown</li>
+            <li>Antidumping or countervailing duties that may follow the <Link href="/guides/pizza-box-antidumping-case">open case</Link> on pizza boxes from Türkiye, China and Malaysia</li>
           </ul>
           <p>Duty rates come from the USTR notice of July 28, 2026. The <Link href="/guides/importing-pizza-boxes-to-the-us">import guide</Link> explains them, and the <Link href="/guides/demurrage-and-detention">demurrage guide</Link> shows how waiting days add up.</p>
         </section>

@@ -18,7 +18,7 @@ function Num({ id, label, hint, value, onChange }: { id: string; label: string; 
 
 export function Calculator() {
   const [boxId, setBoxId] = useState("16B");
-  const [originId, setOriginId] = useState<OriginId>("turkey");
+  const [originId, setOriginId] = useState<OriginId>("greece");
   const [f, setF] = useState({ qty: String(perContainer(boxes.find((b) => b.id === "16B")!)), fob: "0.30", days: "4", drayage: "900", entry: "350", stock: "45" });
   const [duty, setDuty] = useState<string | null>(null);
   const [freight, setFreight] = useState<Partial<Record<PortId, string>>>({});
@@ -41,6 +41,7 @@ export function Calculator() {
   const ranked = rows.filter((x) => x.r).sort((a, b) => a.r!.total - b.r!.total);
   const best = ranked[0];
   const r = best?.r;
+  const caseRisk = origin.allegedPct && /^\d/.test(box.id) ? origin.allegedPct : 0;
   const summary = best && r ? `${qty.toLocaleString("en-US")} x ${box.name}, from ${origin.name} to ${best.p.name}, factory price ${usd(num(f.fob), 3)}, landed about ${usd(r.perBox, 3)} per box${hold ? " including stock near the port" : ""}.` : "";
 
   return (
@@ -83,6 +84,11 @@ export function Calculator() {
                 ))}
               </tbody></table>
               <p className="mt-4 text-soft">Freight is {Math.round(r.freightShare * 100)}% of the total. {r.freightShare > 0.15 ? "That is high. A thinner flute, a fuller container or a printed box spreads it better." : "That is a healthy share for an import."}</p>
+              {caseRisk > 0 && (
+                <p className="mt-4 border-2 border-red bg-white p-4">
+                  <strong>Not included: the open US antidumping case.</strong> At {caseRisk}%, the lowest rate alleged for {origin.name}, this box would land at about {usd(r.perBox + (num(f.fob) * caseRisk) / 100, 3)}. First decisions are due from February 26, 2027. <Link className="link" href="/guides/pizza-box-antidumping-case">What this means</Link>
+                </p>
+              )}
               <Link href={`/get-quote?estimate=${encodeURIComponent(summary)}`} className="btn btn-red mt-5">Send this to us for a quote</Link>
             </>
           ) : <p>Enter a freight rate for at least one port to see a result.</p>}

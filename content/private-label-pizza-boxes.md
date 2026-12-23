@@ -7,7 +7,7 @@ title: "Private Label Pizza Boxes for Distributors | Import Direct"
 h1: "Private label pizza boxes for distributors"
 description: "Build your own pizza box range: sizes, carton marks, pallet patterns and artwork ownership. Direct container supply from Türkiye and Europe."
 answer: "A private label program puts your brand on the box, bundle and pallet label, and gives you control of the specification. Start with the three sizes that make up most of your sales, on one board, so a single container can carry all of them."
-related: [/industries/food-distributors, /new-jersey-stock-program, /guides/wholesale-pizza-box-buying-guide, /landed-cost-calculator]
+related: [/supply-program, /industries/food-distributors, /new-jersey-stock-program, /guides/wholesale-pizza-box-buying-guide, /landed-cost-calculator]
 faqs:
   - q: "Who owns the printing plates and dies?"
     a: "Agree it in the contract. If you pay for tooling, state that it belongs to you, may not be used for others, and will be returned or destroyed on request."

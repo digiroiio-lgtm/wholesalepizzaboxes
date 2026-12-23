@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 const required = ["product", "supply", "sizes", "quantity", "destination", "name", "company", "email", "role"] as const;
-const optional = ["phone", "currentPrice", "message"] as const;
+const optional = ["phone", "problem", "currentPrice", "message"] as const;
 
 /** Emails the request through Resend. Never reports success unless Resend accepted it. */
 export async function POST(req: Request) {

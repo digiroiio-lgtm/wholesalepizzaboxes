@@ -6,7 +6,7 @@ title: "Best US Port for Importing Boxes: NY/NJ vs Florida Ports"
 h1: "Which US port should your boxes land at?"
 description: "New York/New Jersey, Miami, Port Everglades, Jacksonville and Savannah compared for importing packaging: freight, demurrage and warehouse rent."
 answer: "Land at New York/New Jersey if your customers are in the Northeast, and at Port Everglades or Miami if they are in South Florida. Jacksonville has the lowest warehouse rent of the three areas, but we found no published direct service from Türkiye."
-children: [/ports/, /new-jersey-stock-program, /backup-pizza-box-supplier]
+children: [/ports/, /new-jersey-stock-program, /backup-pizza-box-supplier, /supply-program]
 related: [/landed-cost-calculator, /guides/where-to-warehouse-in-the-us, /guides/demurrage-and-detention, /sourcing/turkey]
 sources:
   - label: "Tradlinx: US demurrage tiers by carrier, 2026"

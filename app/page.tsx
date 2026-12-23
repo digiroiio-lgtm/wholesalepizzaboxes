@@ -8,12 +8,12 @@ import { faqSchema, meta } from "@/lib/seo";
 
 export const metadata = meta({
   title: "Wholesale Pizza Boxes in Bulk | US Container Supply",
-  description: "Wholesale pizza boxes made in Türkiye and Europe, shipped by the container to New York/New Jersey and Florida, or by the pallet from New Jersey stock.",
+  description: "Wholesale pizza boxes made in Europe and Türkiye, shipped by the container to New York/New Jersey and Florida, or by the pallet from New Jersey stock.",
   path: "/",
 });
 
 const faqs = [
-  { q: "Where are the pizza boxes made?", a: "At corrugated plants in Türkiye and the European Union. The quote names the country of origin, because it decides the US duty rate." },
+  { q: "Where are the pizza boxes made?", a: "At corrugated plants in the European Union and Türkiye. The quote names the country of origin, because it decides US duty. For new pizza box programs we suggest an EU origin while the US antidumping case on Turkish boxes is open." },
   { q: "What is the minimum order?", a: "One full 40 ft container for direct import, which can mix sizes on the same board. Smaller buyers can ask for pallets through the New Jersey stock program." },
   { q: "Which US ports do you ship to?", a: "Mainly New York/New Jersey, Port Everglades and Miami, with Savannah and Jacksonville as options for the Southeast." },
   { q: "Can you act as a second supplier?", a: "Yes. We can approve your box now and hold a reserve in New Jersey, so you have stock when your main supplier is late." },
@@ -29,7 +29,7 @@ export default function Home() {
         <Wrap className="grid items-center gap-10 py-12 md:py-16 lg:grid-cols-[1fr_1.05fr]">
           <div>
             <h1 className="text-4xl font-extrabold leading-[1.04] md:text-6xl">Wholesale pizza boxes, by the container</h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed md:text-xl">Made in Türkiye and Europe for US chains and distributors. Landed at New York/New Jersey or Florida, or held in New Jersey and delivered by the pallet.</p>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed md:text-xl">Made in Europe and Türkiye for US chains and distributors. Landed at New York/New Jersey or Florida, or held in New Jersey and delivered by the pallet.</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link href="/get-quote" className="btn btn-red">Request a quote</Link>
               <Link href="/landed-cost-calculator" className="btn btn-line">Calculate landed cost</Link>
@@ -52,11 +52,11 @@ export default function Home() {
               <tbody>
                 {[12, 14, 16, 18].map((s) => {
                   const b = perContainer(pizzaBox(s, "B")), e = perContainer(pizzaBox(s, "E"));
-                  return <tr key={s}><th scope="row"><Link className="link" href={`/sizes/${s}-inch`}>{s} inch</Link></th><td>{n(b)}</td><td>{((3472 / b) * 100).toFixed(1)}¢</td><td>{n(e)}</td><td>{((3472 / e) * 100).toFixed(1)}¢</td></tr>;
+                  return <tr key={s}><th scope="row"><Link className="link" href={`/sizes/${s}-inch`}>{s} inch</Link></th><td>{n(b)}</td><td>{((2505 / b) * 100).toFixed(1)}¢</td><td>{n(e)}</td><td>{((2505 / e) * 100).toFixed(1)}¢</td></tr>;
                 })}
               </tbody>
             </table>
-            <p className="py-3 text-sm text-soft">*At $3,472 for a 40 ft container from Istanbul to New York, listed in December 2026. Estimated counts, floor-loaded.</p>
+            <p className="py-3 text-sm text-soft">*At $2,505 for a 40 ft container from Piraeus to New York, listed in December 2026. Estimated counts, floor-loaded.</p>
           </div>
         </div>
       </Wrap>
@@ -88,27 +88,27 @@ export default function Home() {
       <section className="bg-board">
         <Wrap className="grid gap-8 py-14 md:py-20 lg:grid-cols-[1fr_1.7fr] lg:gap-14">
           <div>
-            <h2 className="text-3xl font-extrabold md:text-4xl">Türkiye, Europe or China?</h2>
-            <p className="mt-4 leading-relaxed text-soft">Origin decides duty, and duty can outweigh a cheaper factory price.</p>
-            <p className="mt-4"><Link href="/compare/turkey-vs-china-pizza-boxes" className="link font-semibold">Read the full comparison</Link></p>
+            <h2 className="text-3xl font-extrabold md:text-4xl">Europe, Türkiye or China?</h2>
+            <p className="mt-4 leading-relaxed text-soft">Origin decides duty. Pizza boxes from Türkiye and China are also in a US antidumping case, with first decisions due from February 26, 2027.</p>
+            <p className="mt-4"><Link href="/guides/pizza-box-antidumping-case" className="link font-semibold">What the case means for buyers</Link></p>
           </div>
           <div className="table-wrap !mt-0" tabIndex={0} role="region" aria-label="Origins compared">
             <table>
-              <thead><tr><th scope="col">Made in</th><th scope="col">US duty</th><th scope="col">40 ft to New York</th></tr></thead>
+              <thead><tr><th scope="col">Made in</th><th scope="col">US duty today</th><th scope="col">Antidumping case</th><th scope="col">40 ft to New York</th></tr></thead>
               <tbody>
-                <tr><th scope="row"><Link className="link" href="/sourcing/turkey">Türkiye</Link></th><td>12.5%</td><td>$2,721 to $3,472</td></tr>
-                <tr><th scope="row"><Link className="link" href="/sourcing/europe">Greece and Italy</Link></th><td>10%, with 15% proposed</td><td>about $2,500</td></tr>
-                <tr><th scope="row">China</th><td>37.5%</td><td>about $7,386</td></tr>
+                <tr><th scope="row"><Link className="link" href="/sourcing/europe">Greece and Italy</Link></th><td>10%, with 15% proposed</td><td>Not included</td><td>about $2,500</td></tr>
+                <tr><th scope="row"><Link className="link" href="/sourcing/turkey">Türkiye</Link></th><td>12.5%</td><td>Open</td><td>$2,721 to $3,472</td></tr>
+                <tr><th scope="row">China</th><td>37.5%</td><td>Open</td><td>about $7,386</td></tr>
               </tbody>
             </table>
-            <p className="py-3 text-sm text-soft">Public listings and USTR notices as of December 23, 2026. <Link className="link" href="/guides/importing-pizza-boxes-to-the-us">Sources and details</Link></p>
+            <p className="py-3 text-sm text-soft">Public listings, USTR and Commerce notices as of December 23, 2026. <Link className="link" href="/guides/importing-pizza-boxes-to-the-us">Sources and details</Link></p>
           </div>
         </Wrap>
       </section>
 
       <Wrap className="py-14 md:py-20">
         <h2 className="mb-6 text-3xl font-extrabold md:text-4xl">Guides for buyers</h2>
-        <PageList pages={pick("/guides/where-to-buy-pizza-boxes", "/guides/pizza-chain-packaging-spec", "/guides/pizza-box-cost", "/guides/food-safety-fda-pfas", "/guides/where-to-warehouse-in-the-us", "/guides/history-of-the-pizza-box")} />
+        <PageList pages={pick("/guides/where-to-buy-pizza-boxes", "/guides/pizza-chain-packaging-spec", "/guides/pizza-box-antidumping-case", "/guides/pizza-box-cost", "/guides/food-safety-fda-pfas", "/guides/history-of-the-pizza-box")} />
         <h2 className="mb-6 mt-16 text-3xl font-extrabold md:text-4xl">Common questions</h2>
         <FaqList faqs={faqs} />
         <p className="mt-5"><Link href="/faq" className="link font-semibold">Read all questions</Link></p>

@@ -13,6 +13,8 @@ No search volumes are recorded yet.
 | custom pizza boxes, where can I wholesale custom printed pizza boxes | `/custom-printed-pizza-boxes` |
 | how much does a pizza box cost wholesale, price of a 12-inch pizza box | `/guides/pizza-box-cost` |
 | where to buy cardboard pizza boxes, near me, amazon, walmart, best, cheap, wholesale pizza supplies | `/guides/where-to-buy-pizza-boxes` |
+| pizza box antidumping, pizza box tariff Turkey, AD/CVD pizza boxes | `/guides/pizza-box-antidumping-case` |
+| second approved supplier, pizza box supply agreement | `/supply-program` |
 | 12 inch pizza box price and size | `/sizes/12-inch` |
 | who supplies Domino's pizza boxes | `/industries/pizza-chains` |
 
@@ -40,4 +42,5 @@ Ask ChatGPT, Gemini, Perplexity and Google AI Mode. Note whether the site is nam
 7. Which US port is cheapest for importing corrugated boxes?
 8. Backup pizza box supplier near New York
 9. Pizza box specification for a chain
-10. Wholesale seedling and produce boxes imported to Florida
+10. Which countries can supply pizza boxes outside the US antidumping case?
+11. Wholesale seedling and produce boxes imported to Florida

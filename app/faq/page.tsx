@@ -7,12 +7,12 @@ import { breadcrumbSchema, meta } from "@/lib/seo";
 export const metadata = meta({ title: "Pizza Box FAQ: Orders, Sizes, Import, Printing, Ports", description: "Answers for wholesale pizza box buyers on minimum orders, sizes, printing, food safety, US duty, freight, ports and storage.", path: "/faq" });
 const trail = [{ label: "Home", path: "/" }, { label: "FAQ", path: "/faq" }];
 const groups: [string, string[]][] = [
-  ["Ordering and price", ["/pizza-boxes", "/guides/where-to-buy-pizza-boxes", "/guides/wholesale-pizza-box-buying-guide", "/guides/pizza-box-cost", "/new-jersey-stock-program", "/backup-pizza-box-supplier"]],
+  ["Ordering and price", ["/pizza-boxes", "/guides/where-to-buy-pizza-boxes", "/guides/wholesale-pizza-box-buying-guide", "/guides/pizza-box-cost", "/new-jersey-stock-program", "/backup-pizza-box-supplier", "/supply-program"]],
   ["Sizes and board", ["/sizes", "/corrugated-pizza-boxes", "/guides/b-flute-vs-e-flute", "/guides/pizza-chain-packaging-spec"]],
   ["Printing", ["/custom-printed-pizza-boxes", "/guides/custom-printing-guide", "/private-label-pizza-boxes"]],
   ["Food safety and recycling", ["/guides/food-safety-fda-pfas", "/grease-resistant-pizza-boxes", "/guides/pizza-box-recycling"]],
   ["Group orders", ["/guides/how-many-pizzas-per-person"]],
-  ["Import, freight and ports", ["/guides/importing-pizza-boxes-to-the-us", "/sourcing/turkey", "/sourcing/europe", "/ports", "/guides/demurrage-and-detention"]],
+  ["Import, freight and ports", ["/guides/pizza-box-antidumping-case", "/guides/importing-pizza-boxes-to-the-us", "/sourcing/turkey", "/sourcing/europe", "/ports", "/guides/demurrage-and-detention"]],
   ["Produce, plant and shipping boxes", ["/produce-boxes", "/seedling-boxes", "/rsc-boxes", "/wholesale-paper"]],
 ];
 

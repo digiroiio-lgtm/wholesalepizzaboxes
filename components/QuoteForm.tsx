@@ -4,7 +4,8 @@ import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 
 const products = ["Pizza boxes, plain", "Pizza boxes, printed", "Produce or fruit boxes", "Seedling or plant boxes", "A-box / RSC cartons", "Paper in rolls or sheets", "Several of these"];
-const supply = ["Full container to a US port", "Full container delivered to our door", "Pallets from New Jersey stock", "Backup / emergency supply", "Not sure yet"];
+const supply = ["Full container to a US port", "Full container delivered to our door", "Pallets from New Jersey stock", "Second approved supplier", "Backup / emergency supply", "EU-made alternative to Türkiye or China", "Not sure yet"];
+const problems = ["Quality changes between orders", "Damaged deliveries", "Late or short deliveries", "Print minimums too high", "Tariff or antidumping risk", "Price", "No problem, just comparing"];
 const roles = ["Pizza chain or franchise", "Distributor or importer", "Food manufacturer", "Grower, packer or nursery", "Independent pizzeria", "Other"];
 
 type State = "idle" | "sending" | "sent" | { error: string };
@@ -52,6 +53,7 @@ export function QuoteForm({ email }: { email: string }) {
         {text("sizes", "Sizes or dimensions", { required: true, placeholder: "14 and 16 inch, B-flute" })}
         {text("quantity", "Quantity per month", { required: true, placeholder: "40,000 boxes" })}
         {text("destination", "Destination port or ZIP code", { required: true, placeholder: "Newark, or 08810" })}
+        <div><label className="label" htmlFor="problem">Main problem with your current supply<span className="font-normal text-soft"> (optional)</span></label><select className="field" id="problem" name="problem" defaultValue=""><option value="">Choose one</option>{problems.map((o) => <option key={o}>{o}</option>)}</select></div>
         {text("currentPrice", "Current price per box", { placeholder: "$0.42 delivered" })}
       </fieldset>
       <fieldset className="grid gap-5 md:grid-cols-2">
