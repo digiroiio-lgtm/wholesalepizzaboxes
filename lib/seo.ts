@@ -69,6 +69,8 @@ export function contentGraph(page: Page, trail: Trail, children: Page[]) {
       author: ORG, publisher: ORG, image, mainEntityOfPage: abs(page.path), ...(page.sources.length ? { citation: page.sources.map((s) => ({ "@type": "CreativeWork", name: s.label, url: s.url })) } : {}) } });
   if (page.type === "hub")
     return pageGraph(page, { type: "CollectionPage", trail, faqs: page.faqs, main: { "@type": "ItemList", numberOfItems: children.length, itemListElement: children.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.label, url: abs(c.path) })) } });
+  if (page.type === "tool")
+    return pageGraph(page, { trail, faqs: page.faqs, main: { "@type": "WebApplication", name: page.h1, url: abs(page.path), description: page.description, applicationCategory: "BusinessApplication", operatingSystem: "Any", isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, publisher: ORG } });
   if (page.type === "product" || page.type === "service")
     // Supply is quoted per program, so this is a Service. Product markup needs a real price or review to be valid.
     return pageGraph(page, { trail, faqs: page.faqs, main: { "@type": "Service", name: page.h1, description: page.answer, serviceType: page.label, url: abs(page.path), image, provider: ORG, areaServed: US, audience: { "@type": "BusinessAudience", name: "Pizza chains, distributors and importers" } } });

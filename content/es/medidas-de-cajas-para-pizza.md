@@ -1,14 +1,14 @@
 ---
 type: guide
-order: 2
-parent: /es/cajas-para-pizza
+order: 11
+children: [/es/medidas-de-cajas-para-pizza/]
 translationOf: /sizes
 label: "Medidas de cajas para pizza"
 title: "Medidas de Cajas para Pizza: 8 a 20 Pulgadas y cm"
 h1: "Medidas de cajas para pizza en pulgadas y centímetros"
 description: "Tabla de medidas de cajas para pizza de 8 a 20 pulgadas, con equivalencia en centímetros y cantidad por contenedor en flauta B y flauta E."
 answer: "La caja lleva el nombre de la pizza que contiene: una caja de 16 pulgadas mide 16 x 16 pulgadas por dentro, unos 41 x 41 cm, y normalmente 2 pulgadas de alto. En EE. UU. las medidas más comunes son 10, 12, 14, 16 y 18 pulgadas."
-related: [/es/cajas-para-pizza, /es/precio-de-cajas-para-pizza, /es/solicitar-muestras]
+related: [/es/cajas-para-pizza, /es/guias/precio-de-cajas-para-pizza, /es/solicitar-muestras]
 faqs:
   - q: "¿Cuánto mide una caja de pizza grande?"
     a: "En Estados Unidos una pizza grande suele ser de 14 o 16 pulgadas. La caja de 16 mide unos 41 x 41 cm por dentro y 5 cm de alto."

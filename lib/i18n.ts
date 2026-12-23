@@ -21,6 +21,9 @@ const dictionary: Record<Exclude<Lang, "en">, Record<string, string>> = {
     "Send sizes, monthly quantity and your port or ZIP code. You get the price with freight and duty shown separately.": "Envíe medidas, cantidad mensual y su puerto o código postal. Recibirá el precio con flete y aranceles por separado.",
     "Corrugated packaging from Türkiye and Europe, delivered to US East Coast ports.": "Empaques de cartón corrugado de Turquía y Europa, entregados en puertos de la costa este de EE. UU.",
     "Photos are stock images from Pexels, used as illustration.": "Las fotos son imágenes de archivo de Pexels, usadas como ilustración.",
+    "Full answer": "Respuesta completa", "All guides": "Todas las guías", "My calculator estimate:": "Mi estimación de la calculadora:",
+    "Pizza box lids from 8 to 20 inches, drawn to the same scale": "Tapas de cajas para pizza de 8 a 20 pulgadas, dibujadas a la misma escala",
+    "Sizes in inches, drawn to the same scale. The dashed circle is the largest pizza that fits flat.": "Medidas en pulgadas, dibujadas a la misma escala. El círculo punteado es la pizza más grande que cabe plana.",
     // Request form
     "What should we send you?": "¿Qué le enviamos?", "You can choose more than one.": "Puede elegir más de una opción.",
     "A price quote": "Una cotización", Samples: "Muestras", "A bid for our RFP or annual tender": "Una oferta para nuestra licitación anual",

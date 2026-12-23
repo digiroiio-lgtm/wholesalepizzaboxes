@@ -1,8 +1,8 @@
 /** Checks the built HTML of every page in the sitemap, the way a search engine reads it. Run after a build: npm run check:site */
 import fs from "node:fs";
 import path from "node:path";
-import { langs, locales } from "../lib/i18n.ts";
-import { hreflang, routes } from "../lib/routes.ts";
+import { langOf, langs, locales } from "../lib/i18n.ts";
+import { findRoute, hreflang, routes } from "../lib/routes.ts";
 import { site } from "../lib/site.ts";
 
 const OUT = path.join(process.cwd(), ".next/server/app");
@@ -18,9 +18,9 @@ const shingles = new Map<string, Set<string>>();
 let shortest = { path: "", words: Infinity };
 
 // Forms, legal and contact pages do one job and may be short.
-const mayBeShort = /^\/(get-quote|request-samples|contact|privacy|es\/(solicitar-|privacidad))/;
+const mayBeShort = /^\/(get-quote|request-samples|contact|privacy|es\/(solicitar-|privacidad|contacto))/;
 // Index pages repeat the summaries of the pages they list.
-const isIndex = (p: string) => ["/", "/faq", "/guides", "/compare", "/industries", "/es"].includes(p);
+const isIndex = (p: string) => ["/", "/faq", "/guides", "/compare", "/industries", "/business-hub", "/start", "/franchises", "/equipment", "/tools"].includes(findRoute(p)?.translationOf ?? p);
 
 for (const r of all) {
   const err = (m: string) => errors.push(`${r.path}: ${m}`);
@@ -79,6 +79,7 @@ for (const r of all) {
   const isHome = langs.some((l) => locales[l].home === r.path);
   const crumbs = find("breadcrumb")?.itemListElement as { item: string }[] | undefined;
   if (isHome ? crumbs : crumbs?.at(-1)?.item !== abs(r.path)) err("breadcrumb data does not match the page");
+  if (crumbs && new Set(crumbs.map((c) => c.item)).size !== crumbs.length) err("breadcrumb repeats a page");
   if (!isHome && !/<ol class="flex flex-wrap/.test(main)) err("shows no breadcrumb");
   const text = strip(main);
   for (const q of (find("faq")?.mainEntity ?? []) as { name: string; url: string; acceptedAnswer: { text: string } }[]) {
@@ -89,6 +90,7 @@ for (const r of all) {
   // Links and content
   for (const [, href] of main.matchAll(/href="(\/[^"#?]*)/g)) {
     if (!known.has(href) && !/\.xlsx$/.test(href)) err(`links to ${href}, which is not a page`);
+    else if (known.has(href) && langOf(href) !== r.lang) err(`links to ${href}, which is in another language`);
     if (href !== r.path) linkedFrom.set(href, (linkedFrom.get(href) ?? new Set()).add(r.path));
   }
   const words = text.split(" ").length;

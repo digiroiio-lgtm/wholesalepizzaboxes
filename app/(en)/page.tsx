@@ -153,6 +153,9 @@ export default function Home() {
         <PageList pages={pick("/guides/pizza-box-price-index", "/guides/pizza-box-antidumping-case", "/compare/turkey-vs-greece-pizza-boxes", "/guides/pizza-packaging-trade-shows-2027")} />
         <h2 className="mb-6 mt-16 text-3xl font-extrabold md:text-4xl">Guides for buyers</h2>
         <IconLinks pages={pick("/guides/where-to-buy-pizza-boxes", "/guides/pizza-chain-packaging-spec", "/guides/how-many-pizza-boxes-fit-in-a-container", "/guides/pizza-box-cost", "/guides/food-safety-fda-pfas", "/guides/history-of-the-pizza-box")} />
+        <h2 className="mb-3 mt-16 text-3xl font-extrabold md:text-4xl">Opening or running a pizzeria?</h2>
+        <p className="mb-6 max-w-2xl leading-relaxed text-soft">Plan the kitchen, compare equipment and count the boxes in our <Link href="/business-hub" className="link">pizza business hub</Link>.</p>
+        <IconLinks pages={pick("/tools/pizzeria-planner", "/start/cost-to-open-a-pizza-shop", "/equipment/pizza-ovens")} />
         <h2 className="mb-6 mt-16 text-3xl font-extrabold md:text-4xl">Common questions</h2>
         <FaqList faqs={faqs} />
         <p className="mt-5"><Link href="/faq" className="link font-semibold">Read all questions</Link></p>

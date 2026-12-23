@@ -142,7 +142,7 @@ export function QuoteForm({ email, start = "quote", lang = "en" }: { email: stri
         <div className="md:col-span-2">{select("role", "Type of business", options.role)}</div>
         <div className="md:col-span-2">
           <label className="label" htmlFor="message">{t("Print, deadline or anything else")}{optional}</label>
-          <textarea key={estimate} className="field" id="message" name="message" rows={5} maxLength={3000} defaultValue={estimate && `My calculator estimate: ${estimate}`} />
+          <textarea key={estimate} className="field" id="message" name="message" rows={5} maxLength={3000} defaultValue={estimate && `${t("My calculator estimate:")} ${estimate}`} />
         </div>
         <div aria-hidden className="absolute -left-[9999px]"><label>Leave empty<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
       </fieldset>

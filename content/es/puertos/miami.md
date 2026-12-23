@@ -1,14 +1,14 @@
 ---
 type: service
-order: 9
-parent: /es
+order: 2
+parent: /es/puertos
 translationOf: /ports/miami
 label: "Puerto de Miami"
 title: "Importar Cajas para Pizza por el Puerto de Miami"
 h1: "Cajas para pizza por el puerto de Miami"
 description: "Flete a PortMiami desde Grecia, Italia y Turquía, tiempos de tránsito, demoras y comparación con Port Everglades para importar cajas para pizza."
 answer: "PortMiami conviene a compradores de Miami-Dade y a quienes reenvían al Caribe y América Latina. En diciembre de 2026 un contenedor de 40 pies se anunciaba en unos $2,505 desde El Pireo y $3,472 desde Estambul."
-related: [/es/importar-cajas-para-pizza, /es/precio-de-cajas-para-pizza, /es/cajas-para-pizza]
+related: [/es/guias/importar-cajas-para-pizza, /es/guias/precio-de-cajas-para-pizza, /es/cajas-para-pizza]
 sources:
   - label: "Globy: tarifas publicadas de Turquía a EE. UU. (en inglés)"
     url: "https://globy.com/freight-calculator/from-turkey/to-united-states"

@@ -43,13 +43,13 @@ export function FaqList({ faqs }: { faqs: Faq[] }) {
 }
 
 /** Questions that link to the page with the full answer, so the text is not repeated across pages. */
-export function FaqIndex({ items }: { items: (Faq & { path: string })[] }) {
+export function FaqIndex({ items, lang = "en" }: { items: (Faq & { path: string })[]; lang?: Lang }) {
   return (
     <div className="border-t border-line md:columns-2 md:gap-x-12">
       {items.map((f) => (
         <details key={f.q} className="faq break-inside-avoid border-b border-line">
           <summary><h3 className="font-semibold leading-snug">{f.q}</h3></summary>
-          <p className="pb-5 leading-relaxed text-soft">{lead(f.a)} <Link href={`${f.path}#${slugify(f.q)}`} className="link">Full answer</Link></p>
+          <p className="pb-5 leading-relaxed text-soft">{lead(f.a)} <Link href={`${f.path}#${slugify(f.q)}`} className="link">{translate(lang)("Full answer")}</Link></p>
         </details>
       ))}
     </div>

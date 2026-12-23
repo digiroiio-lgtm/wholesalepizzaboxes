@@ -19,6 +19,8 @@ faqs:
 
 A shop selling 100 pizzas a day uses about 3,000 boxes a month. A container of 16 inch B-flute boxes holds about 39,000. That is over a year of one size sitting in a room you probably do not have.
 
+Not sure of your number? The [box calculator](/tools/pizza-box-calculator) counts boxes by size and month. Opening a new shop? Start with the [pizzeria planner](/tools/pizzeria-planner).
+
 ## Three options that work
 
 | Option | Good for | Watch for |

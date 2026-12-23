@@ -1,15 +1,14 @@
 ---
 type: hub
 order: 1
-parent: /es
+children: [/es/cajas-para-pizza-personalizadas, /es/cajas-blancas-para-pizza, /es/cajas-kraft-para-pizza, /es/cajas-corrugadas-para-pizza, /es/cajas-premium-para-pizza, /es/cajas-antigrasa-para-pizza, /es/cajas-para-pizza-deep-dish, /es/cajas-para-porciones-de-pizza, /es/cajas-para-pizza-marca-propia, /es/origen/, /es/proveedor-de-cajas-para-pizza]
 translationOf: /pizza-boxes
 label: "Cajas para pizza"
 title: "Cajas para Pizza por Mayoreo | Cartón Corrugado"
 h1: "Cajas para pizza de cartón corrugado, por contenedor"
 description: "Cajas para pizza de 8 a 20 pulgadas, blancas, kraft o impresas, con precio puesto en Nueva York, Nueva Jersey o Florida para compradores mayoristas."
 answer: "Ofrecemos cajas para pizza de 8 a 20 pulgadas, lisas o impresas, fabricadas en Europa y Turquía. Un contenedor de 40 pies lleva unas 39,000 cajas de 16 pulgadas en flauta B o 74,000 en flauta E."
-children: [/es/cajas-para-pizza-personalizadas, /es/medidas-de-cajas-para-pizza]
-related: [/es/precio-de-cajas-para-pizza, /es/proveedor-de-cajas-para-pizza, /es/solicitar-muestras]
+related: [/es/guias/precio-de-cajas-para-pizza, /es/proveedor-de-cajas-para-pizza, /es/solicitar-muestras]
 faqs:
   - q: "¿Las cajas llegan armadas?"
     a: "No. Llegan planas, normalmente en paquetes de 50, y se arman a mano sin pegamento ni cinta. Así cabe mucho más producto en el contenedor y en su bodega."

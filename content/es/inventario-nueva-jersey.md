@@ -1,14 +1,14 @@
 ---
 type: service
-order: 7
-parent: /es
+order: 30
+parent: /es/puertos
 translationOf: /new-jersey-stock-program
 label: "Inventario en Nueva Jersey"
 title: "Cajas para Pizza en Nueva Jersey | Entrega por Tarima"
 h1: "Cajas para pizza en Nueva Jersey, entregadas por tarima"
 description: "Pague un poco más por caja, tenga inventario cerca de Nueva York y pida tarimas cuando las necesite. Así funciona el programa de Nueva Jersey."
 answer: "Importamos sus cajas, las guardamos en un almacén asociado en Nueva Jersey y liberamos tarimas cuando usted las pide. Paga más por caja que en un contenedor directo, pero evita la espera del barco, la aduana y el almacenaje."
-related: [/es/proveedor-de-respaldo, /es/precio-de-cajas-para-pizza, /es/proveedor-de-cajas-para-pizza]
+related: [/es/proveedor-de-respaldo, /es/guias/precio-de-cajas-para-pizza, /es/proveedor-de-cajas-para-pizza]
 faqs:
   - q: "¿Estoy obligado a comprar todo el inventario?"
     a: "Las cajas impresas con su marca solo se le pueden vender a usted, así que requieren un compromiso de volumen y una fecha final. Las cajas lisas son más flexibles."
