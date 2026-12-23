@@ -4,13 +4,18 @@ const to = (destination, ...sources) => sources.map((source) => ({ source, desti
 module.exports = {
   reactStrictMode: true,
   poweredByHeader: false,
+  experimental: { globalNotFound: true, inlineCss: true },
   outputFileTracingIncludes: { "/**": ["./content/**/*"] },
   async headers() {
-    return [{ source: "/(.*)", headers: [
+    return [
+      // Vercel's own address must not compete with the real domain in search.
+      { source: "/(.*)", has: [{ type: "host", value: "(?<host>.*)\\.vercel\\.app" }], headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
+      { source: "/(.*)", headers: [
       { key: "X-Content-Type-Options", value: "nosniff" },
       { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
       { key: "X-Frame-Options", value: "SAMEORIGIN" },
-    ] }];
+      ] },
+    ];
   },
   // URLs from the first version of the site, folded into the page that now covers the topic.
   async redirects() {

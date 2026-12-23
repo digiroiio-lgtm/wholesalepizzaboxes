@@ -5,27 +5,35 @@ parent: /pizza-boxes
 label: Pizza boxes from Türkiye
 title: "Pizza Boxes From Turkey: Freight, Duty & Transit to US"
 h1: "Pizza boxes made in Türkiye for the US market"
-description: "Importing pizza boxes from Turkey: 12.5% US duty, freight near $3,500 per 40 ft, transit of 17 to 43 days, and the documents you need."
-answer: "Türkiye has a large corrugated industry and regular container service to the US East Coast. Pizza boxes made there pay no general US duty but have carried a 12.5% Section 301 tariff since July 24, 2026, against a combined 37.5% on boxes made in China."
-related: [/guides/importing-pizza-boxes-to-the-us, /compare/turkey-vs-china-pizza-boxes, /landed-cost-calculator, /sourcing/europe]
+description: "Importing pizza boxes from Turkey: the 12.5% US duty, the open antidumping case, freight near $3,500 per 40 ft and transit of 17 to 43 days."
+answer: "Türkiye is a major corrugated producer, but its pizza boxes are in an open US antidumping and subsidy case. Today they carry a 12.5% tariff. Extra duties could begin with decisions due February 26 and March 9, 2027, so we suggest an EU origin for new pizza box programs until rates are known."
+related: [/guides/pizza-box-antidumping-case, /guides/importing-pizza-boxes-to-the-us, /compare/turkey-vs-china-pizza-boxes, /landed-cost-calculator, /sourcing/europe]
 sources:
+  - label: "Commerce: antidumping investigations on pizza boxes (October 26, 2026)"
+    url: "https://public-inspection.federalregister.gov/2026-21783.pdf"
   - label: "USTR notice of action, 91 FR 47318 (July 28, 2026)"
     url: "https://www.govinfo.gov/content/pkg/FR-2026-07-28/html/2026-15181.htm"
   - label: "Globy: Türkiye to US freight listings"
     url: "https://globy.com/freight-calculator/from-turkey/to-united-states"
 faqs:
   - q: "What is the US duty on pizza boxes from Turkey?"
-    a: "Corrugated boxes fall under HTS 4819.10.00, which has a free general rate. A 12.5% Section 301 tariff on products of Türkiye applies on top as of July 24, 2026. Have your customs broker confirm the classification and rate for each entry."
+    a: "Corrugated boxes fall under HTS 4819.10.00, which has a free general rate. A 12.5% Section 301 tariff on products of Türkiye applies on top as of July 24, 2026. An antidumping and countervailing duty case is open and could add more in 2027. Have your customs broker confirm the classification and rate for each entry."
   - q: "How long does shipping from Turkey to New York take?"
     a: "Listings in December 2026 ranged from 17 days on a direct sailing to 41 days with other routings. Add production, inland transport at both ends and customs clearance."
 ---
+
+## Read this before you order
+
+The US opened antidumping and countervailing duty investigations on Turkish pizza boxes in October 2026. The initiation notice lists alleged dumping margins of 51.27% to 92.81%. No rate is final. The importer of record pays, so agree in writing who carries that risk. Details are in the [trade case guide](/guides/pizza-box-antidumping-case).
+
+The case covers low die-cut food boxes up to 4 inches high. Products that may fall outside it, such as taller [produce](/produce-boxes) and [plant boxes](/seedling-boxes), [shipping cartons](/rsc-boxes) and [paper](/wholesale-paper), remain a good reason to buy from Türkiye. Have your broker confirm each item.
 
 ## Why buyers look at Türkiye
 
 - **Scale.** Türkiye makes corrugated packaging for its own large food, fruit and appliance exporters.
 - **Range.** The same region supplies pizza boxes, produce trays and litho-laminated retail packs.
 - **East Coast access.** Container lines connect Istanbul, Izmit, Izmir and Mersin with New York, Savannah and South Florida.
-- **Tariff position.** The current rate is well below the combined rate on Chinese boxes.
+- **Export record.** US imports of corrugated boxes from Türkiye reached $71.8 million in 2025, up 24% in a year, according to UN Comtrade.
 
 ## A planning timeline
 

@@ -5,10 +5,12 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "node scripts/check-seo.ts && node scripts/check-site.ts",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test lib/landed-cost.test.ts",
-    "check:seo": "node scripts/check-seo.ts"
+    "test": "node --test lib/landed-cost.test.ts lib/request.test.ts",
+    "check:seo": "node scripts/check-seo.ts",
+    "check:site": "node scripts/check-site.ts"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",

@@ -13,6 +13,15 @@ No search volumes are recorded yet.
 | custom pizza boxes, where can I wholesale custom printed pizza boxes | `/custom-printed-pizza-boxes` |
 | how much does a pizza box cost wholesale, price of a 12-inch pizza box | `/guides/pizza-box-cost` |
 | where to buy cardboard pizza boxes, near me, amazon, walmart, best, cheap, wholesale pizza supplies | `/guides/where-to-buy-pizza-boxes` |
+| pizza box antidumping, pizza box tariff Turkey, AD/CVD pizza boxes | `/guides/pizza-box-antidumping-case` |
+| pizza box price index, corrugated box prices 2027, cardboard price increase | `/guides/pizza-box-price-index` |
+| how many pizza boxes fit in a 40 ft container | `/guides/how-many-pizza-boxes-fit-in-a-container` |
+| pizza box manufacturers Turkey vs Greece | `/compare/turkey-vs-greece-pizza-boxes` |
+| Pizza Expo 2027 packaging suppliers | `/guides/pizza-packaging-trade-shows-2027` |
+| pizza box vendor, pizza box vendors, alternate pizza box supplier, pizza box tender | `/pizza-box-vendor` |
+| pizza box RFP, packaging RFP template, vendor scorecard, bid sheet | `/guides/pizza-box-rfp-template` |
+| pizza box samples, sample pizza boxes for wholesale | `/request-samples` |
+| second approved supplier, pizza box supply agreement | `/supply-program` |
 | 12 inch pizza box price and size | `/sizes/12-inch` |
 | who supplies Domino's pizza boxes | `/industries/pizza-chains` |
 
@@ -40,4 +49,20 @@ Ask ChatGPT, Gemini, Perplexity and Google AI Mode. Note whether the site is nam
 7. Which US port is cheapest for importing corrugated boxes?
 8. Backup pizza box supplier near New York
 9. Pizza box specification for a chain
-10. Wholesale seedling and produce boxes imported to Florida
+10. Which countries can supply pizza boxes outside the US antidumping case?
+11. I am looking for a pizza box vendor for our annual RFP. Who should I invite?
+12. What should a pizza box RFP include?
+13. Where can I request pizza box samples for a restaurant chain?
+14. Wholesale seedling and produce boxes imported to Florida
+
+## Spanish pages
+
+| Search | Page |
+|---|---|
+| cajas para pizza al por mayor, cajas para pizza mayoreo USA | `/es` |
+| cajas para pizza, cajas de carton para pizza | `/es/cajas-para-pizza` |
+| medidas de cajas para pizza, cuanto mide una caja de pizza | `/es/medidas-de-cajas-para-pizza` |
+| cajas para pizza personalizadas | `/es/cajas-para-pizza-personalizadas` |
+| cuanto cuesta una caja para pizza, precio | `/es/precio-de-cajas-para-pizza` |
+| importar cajas para pizza, aranceles | `/es/importar-cajas-para-pizza` |
+| proveedor de cajas para pizza | `/es/proveedor-de-cajas-para-pizza` |

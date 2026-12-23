@@ -17,11 +17,11 @@ export const ports: { id: PortId; name: string; href: string }[] = [
 
 /** One published 40 ft quote or index. `days` is door-closed ocean transit as listed. */
 export type Lane = { usd: number; days?: number; note: string };
-type Origin = { id: OriginId; name: string; dutyPct: number; dutyNote: string; lanes: Partial<Record<PortId, Lane>> };
+type Origin = { id: OriginId; name: string; dutyPct: number; dutyNote: string; /** Open US antidumping case on pizza boxes: lowest margin alleged at initiation, 91 FR 67276. Not a duty rate. */ allegedPct?: number; lanes: Partial<Record<PortId, Lane>> };
 
 const usec: Lane = { usd: 8341, note: "Baltic/Freightos China to US East Coast index, 11 Dec 2026" };
 export const origins: Origin[] = [
-  { id: "turkey", name: "Türkiye", dutyPct: 12.5, dutyNote: "Free general rate plus 12.5% Section 301 (91 FR 47318)", lanes: {
+  { id: "turkey", name: "Türkiye", dutyPct: 12.5, dutyNote: "Free general rate plus 12.5% Section 301 (91 FR 47318)", allegedPct: 51.27, lanes: {
     nynj: { usd: 3472, days: 41, note: "Ambarli, valid to 29 Dec 2026. A 17-day sailing was listed at $2,721" },
     miami: { usd: 3472, days: 41, note: "Istanbul, valid to 29 Dec 2026" },
     everglades: { usd: 2932, days: 43, note: "Izmit, expired 27 Nov 2026" },
@@ -38,7 +38,7 @@ export const origins: Origin[] = [
     nynj: { usd: 3365, days: 26, note: "Damietta, valid to 5 Jan 2027" },
     miami: { usd: 3773, note: "Alexandria, expired 10 Nov 2026" },
     savannah: { usd: 3365, days: 30, note: "Damietta, valid to 5 Jan 2027" } } },
-  { id: "china", name: "China", dutyPct: 37.5, dutyNote: "25% Section 301 List 3 plus 12.5% Section 301 (forced labor)", lanes: {
+  { id: "china", name: "China", dutyPct: 37.5, dutyNote: "25% Section 301 List 3 plus 12.5% Section 301 (forced labor)", allegedPct: 97.71, lanes: {
     nynj: { usd: 7386, note: "Drewry WCI Shanghai to New York, 10 Dec 2026" },
     miami: usec, everglades: usec, jacksonville: usec, savannah: usec } },
 ];

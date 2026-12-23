@@ -9,12 +9,19 @@ npm install
 npm run dev          # http://localhost:3000
 npm test             # landed cost model
 npm run check:seo    # titles, descriptions, links, duplicate questions
-npm run build
+npm run build        # also runs both checks; a page with broken SEO stops the build
+npm run check:site   # reads the built HTML: head tags, hreflang, structured data, links, thin or copied text
 ```
 
 ## Edit content
 
 Every file in `content/` is a page: `content/guides/pizza-box-cost.md` is `/guides/pizza-box-cost`. The block at the top holds the title, H1, description, short answer, FAQs and sources. Change `updated` when you change facts. The sitemap, breadcrumbs, structured data and `/llms.txt` follow automatically.
+
+Pages that are not Markdown have their title, H1, description and dates in `lib/pages.ts`.
+
+## Languages
+
+English and Spanish (`/es`). A translation is a file in `content/es/` with `translationOf: /english-path`; hreflang, the language link and the sitemap follow. When you change a fact on an English page, change its Spanish version too. Interface texts are in `lib/i18n.ts`.
 
 `docs/keywords.md` lists which page answers which search.
 

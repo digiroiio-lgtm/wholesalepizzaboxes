@@ -7,7 +7,7 @@ title: "Pizza Box Specification for Chains: RFP Template & Tests"
 h1: "How pizza chains should specify a pizza box"
 description: "A technical pizza box specification for chains: board, ECT, vents, tolerances, print, food-contact files and acceptance tests, with an RFP template."
 answer: "A chain's pizza box specification should fix the inside dimensions and tolerance, flute, liner grades, edge crush value, vent area, print standard, food-contact documents and an acceptance test. Without a test, a supplier can change board and still claim to comply."
-related: [/industries/pizza-chains, /guides/b-flute-vs-e-flute, /guides/food-safety-fda-pfas, /backup-pizza-box-supplier]
+related: [/guides/pizza-box-rfp-template, /industries/pizza-chains, /guides/b-flute-vs-e-flute, /guides/food-safety-fda-pfas, /backup-pizza-box-supplier]
 faqs:
   - q: "What ECT should a pizza box have?"
     a: "32 ECT B-flute is a common US stock grade. Treat it as a starting point: a small E-flute box may need less, and an 18 inch box carried hot may need more. Let a loaded test decide."

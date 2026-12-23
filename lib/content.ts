@@ -1,16 +1,24 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
-import { Marked } from "marked";
+import { Marked, Renderer } from "marked";
+import { iconSvg, topicIcon } from "./icons.ts";
+import { langOf, locales, type Lang } from "./i18n.ts";
+import { photoAttrs, photosOf } from "./photos.ts";
+import { slugify } from "./text.ts";
 
 /**
  * Every page under /content is a Markdown file; its path is its URL.
  * content/guides/b-flute-vs-e-flute.md -> /guides/b-flute-vs-e-flute
+ * content/es/index.md -> /es
  */
 export type Faq = { q: string; a: string };
 export type PageType = "product" | "hub" | "guide" | "service" | "page";
 export type Page = {
   path: string;
+  lang: Lang;
+  /** The English page this one translates. Sets hreflang and the language link. */
+  translationOf?: string;
   type: PageType;
   /** <title>, kept under 60 characters */
   title: string;
@@ -29,12 +37,13 @@ export type Page = {
   faqs: Faq[];
   related: string[];
   sources: { label: string; url: string }[];
+  /** Main button under the answer, when it is not the quote form */
+  cta?: { label: string; href: string };
   html: string;
   toc: { id: string; text: string }[];
 };
 
 const ROOT = path.join(process.cwd(), "content");
-export const slugify = (s: string) => s.toLowerCase().replace(/&[a-z]+;|<[^>]+>/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 function files(dir: string): string[] {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
@@ -49,7 +58,15 @@ function load(file: string): Page {
       heading({ tokens, depth, text }) {
         const id = slugify(text);
         if (depth === 2) toc.push({ id, text });
-        return `<h${depth} id="${id}">${this.parser.parseInline(tokens)}</h${depth}>\n`;
+        const icon = depth === 2 ? `<span class="icon-tile">${iconSvg(topicIcon(text), 22)}</span>` : "";
+        return `<h${depth} id="${id}">${icon}${icon ? "<span>" : ""}${this.parser.parseInline(tokens)}${icon ? "</span>" : ""}</h${depth}>\n`;
+      },
+      // Numbered lists become steps. Lists where every item opens with a bold phrase become cards.
+      list(token) {
+        const first = (i: typeof token.items[number]) => { const t = i.tokens[0]; return t && "tokens" in t ? t.tokens?.[0]?.type : undefined; };
+        const cards = token.items.length > 2 && token.items.every((i: typeof token.items[number]) => first(i) === "strong");
+        const html = Renderer.prototype.list.call(this, token);
+        return token.ordered ? html.replace("<ol", '<ol class="steps"') : cards ? html.replace("<ul", '<ul class="points"') : html;
       },
       table(token) {
         const row = (cells: typeof token.header, tag: string) =>
@@ -58,25 +75,40 @@ function load(file: string): Page {
       },
     },
   });
-  const html = marked.parse(content, { async: false });
-  const url = "/" + path.relative(ROOT, file).replace(/\\/g, "/").replace(/\.md$/, "");
+  const url = "/" + path.relative(ROOT, file).replace(/\\/g, "/").replace(/(\/index)?\.md$/, "");
+  const html = withPhoto(marked.parse(content, { async: false }), { path: url, translationOf: data.translationOf });
   return {
     order: 50, faqs: [], related: [], sources: [], label: data.h1, published: "2026-12-23", updated: "2026-12-23", type: "page",
-    ...data, path: url, html, toc,
+    ...data, path: url, lang: langOf(url), html, toc,
   } as unknown as Page;
 }
 
+/** Puts the page's second photo before its third section, when the page is long enough to need the pause. */
+function withPhoto(html: string, page: { path: string; translationOf?: string }): string {
+  const name = photosOf(page)[1];
+  const at = [...html.matchAll(/<h2 /g)][2]?.index;
+  if (!name || at === undefined) return html;
+  const attrs = Object.entries(photoAttrs(name, langOf(page.path))).map(([k, v]) => `${k.toLowerCase()}="${v}"`).join(" ");
+  return `${html.slice(0, at)}<img ${attrs} sizes="(min-width: 1024px) 720px, 92vw" loading="lazy" decoding="async" class="photo photo-wide">\n${html.slice(at)}`;
+}
+
 let cache: Page[] | undefined;
-export function allPages(): Page[] {
+/** Pages of one language. */
+export const allPages = (lang: Lang = "en") => everyPage().filter((p) => p.lang === lang);
+function everyPage(): Page[] {
   if (!cache || process.env.NODE_ENV === "development") cache = files(ROOT).map(load).sort((a, b) => a.order - b.order || a.path.localeCompare(b.path));
   return cache;
 }
-export const getPage = (p: string) => allPages().find((x) => x.path === p);
+export const getPage = (p: string) => everyPage().find((x) => x.path === p);
 export function childrenOf(page: Page): Page[] {
   if (!page.children) return [];
-  return page.children.flatMap((c) => (c.endsWith("/") ? allPages().filter((p) => p.path.startsWith(c)) : allPages().filter((p) => p.path === c)));
+  const pages = allPages(page.lang);
+  return page.children.flatMap((c) => pages.filter((p) => (c.endsWith("/") ? p.path.startsWith(c) : p.path === c)));
 }
+const homeLabel: Record<Lang, string> = { en: "Home", es: "Inicio" };
 export function crumbs(page: Page): { label: string; path: string }[] {
+  const home = locales[page.lang].home;
+  if (page.path === home) return [];
   const out = [{ label: page.label, path: page.path }];
   let cur = page;
   while (cur.parent) {
@@ -85,5 +117,5 @@ export function crumbs(page: Page): { label: string; path: string }[] {
     out.unshift({ label: up.label, path: up.path });
     cur = up;
   }
-  return [{ label: "Home", path: "/" }, ...out];
+  return [{ label: homeLabel[page.lang], path: home }, ...out];
 }

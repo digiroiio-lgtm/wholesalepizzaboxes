@@ -1,6 +1,6 @@
 @import "tailwindcss";
 @theme {
-  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-archivo), "Text Fallback", ui-sans-serif, system-ui, sans-serif;
   --color-ink: #17202e;
   --color-soft: #4c5667;
   --color-line: #d9dde4;
@@ -12,35 +12,62 @@
   --color-red-dark: #a01e14;
 }
 html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+/* System stand-ins stretched to the width of Archivo, so lines do not move when the font arrives. */
+@font-face { font-family: "Text Fallback"; src: local("Arial"), local("Liberation Sans"), local("Roboto"); size-adjust: 97.9%; ascent-override: 89.7%; descent-override: 21.5%; line-gap-override: 0%; }
+@font-face { font-family: "Heading Fallback"; src: local("Arial Bold"), local("Liberation Sans Bold"), local("Roboto Bold"); font-weight: 100 900; size-adjust: 91.9%; ascent-override: 95.5%; descent-override: 22.9%; line-gap-override: 0%; }
 body { background: #fff; color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
-h1, h2, h3 { font-stretch: 88%; letter-spacing: -0.012em; text-wrap: balance; }
+h1, h2, h3 { font-family: var(--font-archivo), "Heading Fallback", sans-serif; font-stretch: 88%; letter-spacing: -0.012em; text-wrap: balance; }
 :focus-visible { outline: 3px solid var(--color-blue); outline-offset: 2px; border-radius: 2px; }
 .on-dark :focus-visible { outline-color: var(--color-kraft); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 
-.btn { display: inline-flex; white-space: nowrap; align-items: center; justify-content: center; min-height: 3rem; padding: 0 1.4rem; font-weight: 650; border-radius: 4px; transition: background-color .15s; }
+.photo { display: block; width: 100%; height: auto; object-fit: cover; border-radius: 12px; background: var(--color-line); }
+.photo-wide { aspect-ratio: 2 / 1; }
+.icon-tile { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 2.6rem; height: 2.6rem; border-radius: 10px; background: var(--color-board); color: var(--color-blue); }
+.on-dark .icon-tile { background: rgb(255 255 255 / .1); color: var(--color-kraft); }
+
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.5rem; padding: .85rem 0; font-weight: 700; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; flex-shrink: 0; width: .6rem; height: .6rem; margin-right: .3rem; border: solid var(--color-blue); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .15s; }
+.faq[open] > summary::after { transform: rotate(-135deg); }
+.faq summary:hover { color: var(--color-blue); }
+
+.btn { display: inline-flex; white-space: nowrap; align-items: center; justify-content: center; min-height: 3rem; padding: 0 1.4rem; font-weight: 650; border-radius: 8px; transition: background-color .15s; }
 .btn-red { background: var(--color-red); color: #fff; }
 .btn-red:hover { background: var(--color-red-dark); }
 .btn-line { border: 1.5px solid currentColor; }
 .btn-line:hover { background: rgb(127 127 127 / .14); }
-.field { width: 100%; min-height: 2.75rem; border: 1px solid #8c95a4; border-radius: 4px; background: #fff; color: var(--color-ink); padding: .55rem .7rem; font-size: 1rem; }
+.field { width: 100%; min-height: 2.75rem; border: 1px solid #8c95a4; border-radius: 8px; background: #fff; color: var(--color-ink); padding: .55rem .7rem; font-size: 1rem; }
 .field[aria-invalid="true"] { border-color: var(--color-red); }
 .label { display: block; margin-bottom: .3rem; font-weight: 600; font-size: .925rem; }
 
-.table-wrap { overflow-x: auto; margin: 1.5rem 0; border-block: 2px solid var(--color-ink); }
+.table-wrap { overflow-x: auto; margin: 1.5rem 0; border: 1px solid var(--color-line); border-radius: 12px; background: #fff; }
 table { width: 100%; border-collapse: collapse; font-size: .97rem; font-variant-numeric: tabular-nums; }
-th, td { text-align: left; vertical-align: top; padding: .7rem 1rem .7rem 0; border-top: 1px solid var(--color-line); min-width: 7.5rem; }
-thead th { border-top: 0; font-weight: 700; }
+th, td { text-align: left; vertical-align: top; padding: .8rem 1rem; border-top: 1px solid var(--color-line); min-width: 7.5rem; }
+thead th { border-top: 0; font-weight: 700; background: var(--color-board); }
 tbody th { font-weight: 600; }
 
 .prose { font-size: 1.0625rem; line-height: 1.7; }
 .prose > * + * { margin-top: 1rem; }
-.prose h2 { font-size: 1.7rem; line-height: 1.2; font-weight: 750; margin-top: 2.75rem; }
+.prose > p, .prose > ul:not(.points), .prose > ol { max-width: 42rem; }
+.prose h2 { display: flex; align-items: center; gap: .85rem; font-size: 1.7rem; line-height: 1.2; font-weight: 750; margin-top: 3.5rem; }
+.prose > .photo { margin-top: 3rem; }
 .prose > h2:first-child { margin-top: 0; }
 .prose h3 { font-size: 1.25rem; font-weight: 700; margin-top: 2rem; }
 .prose ul { list-style: disc; padding-left: 1.3rem; }
 .prose ol { list-style: decimal; padding-left: 1.5rem; }
 .prose li + li { margin-top: .4rem; }
 .prose li::marker { color: var(--color-blue); font-weight: 700; }
+.points { display: grid; gap: .85rem; margin-top: 1.5rem; }
+.prose .points { list-style: none; padding: 0; }
+.prose .points > li { margin: 0; padding: 1rem 1.15rem; border: 1px solid var(--color-line); border-radius: 12px; line-height: 1.6; }
+.prose .points > li > strong:first-child { display: block; margin-bottom: .15rem; }
+@media (min-width: 640px) { .points { grid-template-columns: 1fr 1fr; } }
+.steps { counter-reset: step; }
+.prose .steps, aside .steps { list-style: none; padding: 0; }
+.steps > li { position: relative; counter-increment: step; padding: .2rem 0 1.1rem 3.1rem; }
+.prose .steps > li { margin: 0; }
+.steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--color-blue); color: #fff; font-weight: 700; font-size: .95rem; }
+.steps > li:not(:last-child)::after { content: ""; position: absolute; left: 1rem; top: 2.5rem; bottom: .3rem; width: 2px; background: var(--color-line); }
 .prose a, .link { color: var(--color-blue); text-decoration: underline; text-underline-offset: 3px; }
 .prose a:hover, .link:hover { text-decoration-thickness: 2px; }
