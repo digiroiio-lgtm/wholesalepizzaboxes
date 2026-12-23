@@ -8,7 +8,7 @@
     "postbuild": "node scripts/check-seo.ts && node scripts/check-site.ts",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test lib/landed-cost.test.ts lib/request.test.ts",
+    "test": "node --test lib/landed-cost.test.ts lib/request.test.ts lib/pizzeria-plan.test.ts",
     "check:seo": "node scripts/check-seo.ts",
     "check:site": "node scripts/check-site.ts"
   },

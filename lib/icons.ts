@@ -60,6 +60,13 @@ const paths = {
   "image": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/><path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\"/>",
   "search": "<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>",
   "message-circle": "<path d=\"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719\"/>",
+  "chef-hat": "<path d=\"M10 11v5\"/><path d=\"M14 11v5\"/><path d=\"M6 12.65c0-.457-.316-.844-.727-1.041A4 4 0 0 1 7.52 4.034a1.53 1.53 0 0 0 1.367-.547 4 4 0 0 1 6.225 0 1.53 1.53 0 0 0 1.367.547 4 4 0 0 1 2.248 7.575c-.411.197-.727.584-.727 1.04V19a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z\"/><path d=\"M6 16h12\"/>",
+  "refrigerator": "<path d=\"M5 6a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z\"/><path d=\"M5 10h14\"/><path d=\"M15 7v6\"/>",
+  "utensils": "<path d=\"M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2\"/><path d=\"M7 2v20\"/><path d=\"M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7\"/>",
+  "wheat": "<path d=\"M2 22 16 8\"/><path d=\"M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94\"/><path d=\"M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94\"/><path d=\"M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94\"/><path d=\"M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4\"/><path d=\"M11.47 17.47 13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0\"/><path d=\"M15.47 13.47 17 15l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L9 15l1.53-1.53a3.5 3.5 0 0 1 4.94 0\"/><path d=\"M19.47 9.47 21 11l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L13 11l1.53-1.53a3.5 3.5 0 0 1 4.94 0\"/>",
+  "monitor": "<rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\"/><line x1=\"8\" x2=\"16\" y1=\"21\" y2=\"21\"/><line x1=\"12\" x2=\"12\" y1=\"17\" y2=\"21\"/>",
+  "wrench": "<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z\"/>",
+  "cooking-pot": "<path d=\"M2 12h20\"/><path d=\"M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8\"/><path d=\"m4 8 16-4\"/><path d=\"m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8\"/>",
 } as const;
 export type IconName = keyof typeof paths;
 
@@ -69,6 +76,7 @@ export const iconSvg = (name: IconName, size = 24) =>
 
 /** Icon for a section heading, by what it talks about. First match wins. English and Spanish. */
 const topics: [RegExp, IconName][] = [
+  [/\bovens?\b|bake|style by style/i, "flame"], [/mixer|dough|flour/i, "wheat"], [/prep table|refrigerat|cold storage/i, "refrigerator"], [/toppings?\b|menu/i, "utensils"], [/\bused\b/i, "wrench"], [/pos\b|online order/i, "monitor"], [/hood|health department|permit/i, "shield-check"], [/(your|the|first|small) kitchen|equipment|size kit/i, "chef-hat"],
   [/antidump|the case|what is covered|alleged|could change|before you order/i, "triangle-alert"],
   [/recycl|recicl|study found|doubt it|wording for the lid/i, "recycle"],
   [/common mistake|goes wrong|runs out|sin cajas|problems|enemy|careful|risk|where it does not|not the right|forget|olvidan|boxes fail|weak box|watch the crust|used to go wrong/i, "triangle-alert"],
@@ -101,6 +109,8 @@ const matched = (text: string) => topics.find(([re]) => re.test(text))?.[1];
 export const topicIcon = (text: string): IconName => matched(text) ?? "package";
 
 const byPath: [RegExp, IconName][] = [
+  [/pizza-box-calculator/, "package"], [/^\/tools/, "calculator"], [/^\/suppliers/, "wheat"], [/food-truck/, "truck"], [/^\/start\/cost|50000|food-cost/, "coins"], [/sq-ft/, "ruler"], [/pos-and/, "monitor"], [/toppings/, "pizza"], [/how-to-open/, "list-checks"], [/^\/(start|business-hub)/, "chef-hat"],
+  [/conveyor-vs/, "git-compare-arrows"], [/per-hour/, "clock"], [/mixers/, "cooking-pot"], [/prep-tables/, "refrigerator"], [/new-vs-used/, "wrench"], [/oven-hood/, "shield-check"], [/^\/equipment/, "flame"],
   [/sizes/, "ruler"], [/custom-printed|printing/, "palette"], [/premium/, "tag"], [/white-pizza|kraft-pizza|corrugated-pizza|flute/, "layers"], [/grease/, "droplets"], [/deep-dish/, "pizza"], [/slice/, "pizza"],
   [/private-label/, "tag"], [/produce/, "apple"], [/seedling/, "sprout"], [/rsc|commodity/, "package"], [/wholesale-paper/, "file-text"], [/vendor|rfp/, "clipboard-list"], [/backup/, "life-buoy"], [/stock-program|where-to-warehouse/, "warehouse"],
   [/supply-program/, "calendar-days"], [/ports/, "anchor"], [/sourcing/, "factory"], [/antidumping/, "scale"], [/compare/, "git-compare-arrows"], [/price-index/, "trending-up"], [/calculator/, "calculator"], [/box-cost/, "coins"], [/fit-in-a-container/, "container"],

@@ -19,7 +19,7 @@ export const nav: Record<Lang, Link[]> = { en: [
   { label: "Ports & delivery", href: "/ports" },
   { label: "Samples", href: "/request-samples" },
   { label: "Guides", href: "/guides" },
-  { label: "Calculator", href: "/landed-cost-calculator" },
+  { label: "Business hub", href: "/business-hub" },
 ], es: [
   { label: "Cajas para pizza", href: "/es/cajas-para-pizza" },
   { label: "Medidas", href: "/es/medidas-de-cajas-para-pizza" },
@@ -30,7 +30,7 @@ export const nav: Record<Lang, Link[]> = { en: [
   { label: "Calculadora", href: "/es/calculadora-de-costos" },
 ] };
 /** Extra links shown only in the mobile menu. */
-export const mobileExtra: Record<Lang, Link[]> = { en: [{ label: "FAQ", href: "/faq" }, { label: "Contact", href: "/contact" }], es: [{ label: "Preguntas frecuentes", href: "/es/preguntas-frecuentes" }, { label: "Contacto", href: "/es/contacto" }] };
+export const mobileExtra: Record<Lang, Link[]> = { en: [{ label: "Landed cost calculator", href: "/landed-cost-calculator" }, { label: "FAQ", href: "/faq" }, { label: "Contact", href: "/contact" }], es: [{ label: "Preguntas frecuentes", href: "/es/preguntas-frecuentes" }, { label: "Contacto", href: "/es/contacto" }] };
 export const actions: Record<Lang, { quote: string; samples: string; privacy: string }> = {
   en: { quote: "/get-quote", samples: "/request-samples", privacy: "/privacy" },
   es: { quote: "/es/solicitar-cotizacion", samples: "/es/solicitar-muestras", privacy: "/es/privacidad" },
@@ -45,7 +45,7 @@ export const footer: Record<Lang, Column[]> = { en: [
     ["Vendor for RFPs", "/pizza-box-vendor"], ["Supply program", "/supply-program"], ["Made in Europe", "/sourcing/europe"], ["Made in Türkiye", "/sourcing/turkey"], ["US ports compared", "/ports"],
     ["New Jersey stock program", "/new-jersey-stock-program"], ["Backup supplier", "/backup-pizza-box-supplier"], ["Landed cost calculator", "/landed-cost-calculator"] ] },
   { heading: "Learn", links: [
-    ["Buying guides", "/guides"], ["Box sizes", "/sizes"], ["Antidumping case", "/guides/pizza-box-antidumping-case"], ["RFP template", "/guides/pizza-box-rfp-template"], ["Comparisons", "/compare"], ["Who we supply", "/industries"], ["FAQ", "/faq"] ] },
+    ["Buying guides", "/guides"], ["Pizza business hub", "/business-hub"], ["Pizzeria planner", "/tools/pizzeria-planner"], ["Pizza equipment", "/equipment"], ["Box sizes", "/sizes"], ["Antidumping case", "/guides/pizza-box-antidumping-case"], ["RFP template", "/guides/pizza-box-rfp-template"], ["Comparisons", "/compare"], ["Who we supply", "/industries"], ["FAQ", "/faq"] ] },
   { heading: "Company", links: [["About", "/about"], ["Contact", "/contact"], ["Request a quote", "/get-quote"], ["Request samples", "/request-samples"], ["Privacy", "/privacy"]] },
 ], es: [
   { heading: "Productos", links: [

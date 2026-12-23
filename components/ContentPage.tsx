@@ -1,5 +1,8 @@
 import Link from "next/link";
+import { BoxCalculator } from "@/components/BoxCalculator";
 import { JsonLd } from "@/components/JsonLd";
+import { PizzaCostCalculator } from "@/components/PizzaCostCalculator";
+import { PizzeriaPlanner } from "@/components/PizzeriaPlanner";
 import { PriceLine } from "@/components/PriceLine";
 import { SizeScale } from "@/components/SizeScale";
 import { FaqList, IconLinks, PageHero, PageList, PhotoCards, QuoteBand, Wrap } from "@/components/ui";
@@ -14,6 +17,11 @@ const date = (d: string, lang: Lang) => new Date(d + "T00:00:00Z").toLocaleDateS
 
 const guidesNote: Record<Lang, string> = { en: "/about#how-our-guides-are-written", es: "/es/nosotros#como-escribimos-las-guias" };
 
+/** Calculators shown above the text of a page with type "tool". */
+const tools: Record<string, React.ComponentType> = { "/tools/pizzeria-planner": PizzeriaPlanner, "/tools/pizza-box-calculator": BoxCalculator, "/tools/pizza-cost-calculator": PizzaCostCalculator };
+/** Hubs with many pages list them with icons. The others show photo cards. */
+const listed = ["/guides", "/compare", "/start", "/equipment"];
+
 /** One Markdown page, in its own language. */
 export function ContentPage({ page }: { page: Page }) {
   const t = translate(page.lang);
@@ -23,7 +31,15 @@ export function ContentPage({ page }: { page: Page }) {
   const next = readNext(page);
   const original = page.translationOf ?? page.path;
   const size = Number(original.match(/^\/sizes\/(\d+)-inch$/)?.[1]) || undefined;
-  const Cards = original === "/guides" || original === "/compare" ? PageList : PhotoCards;
+  const Cards = listed.includes(original) ? PageList : PhotoCards;
+  const Tool = tools[original];
+
+  const cards = kids.length > 0 && (
+      <Wrap className="py-12">
+        <h2 className="mb-7 text-3xl font-extrabold">{original === "/guides" ? t("All guides") : page.lang === "en" ? `Explore ${page.label.toLowerCase().replace("us ports", "US ports")}` : t("Explore")}</h2>
+        <Cards pages={kids} />
+      </Wrap>
+    );
 
   return (
     <>
@@ -37,6 +53,9 @@ export function ContentPage({ page }: { page: Page }) {
         )}
         <p className="mt-6 text-sm text-soft">{t("Updated")} <time dateTime={page.updated}>{date(page.updated, page.lang)}</time>{page.type === "guide" && <> {t("by")} <Link href={guidesNote[page.lang]} className="underline">{site.name}</Link></>}</p>
       </PageHero>
+
+      {original === "/business-hub" && cards}
+      {Tool && <Wrap className="pt-10 md:pt-12"><Tool /></Wrap>}
 
       {page.html && (
         <Wrap className="grid gap-10 py-12 lg:grid-cols-[1fr_15rem] lg:gap-16">
@@ -58,12 +77,7 @@ export function ContentPage({ page }: { page: Page }) {
         </Wrap>
       )}
 
-      {kids.length > 0 && (
-        <Wrap className="py-12">
-          <h2 className="mb-7 text-3xl font-extrabold">{original === "/guides" ? t("All guides") : page.lang === "en" ? `Explore ${page.label.toLowerCase().replace("us ports", "US ports")}` : t("Explore")}</h2>
-          <Cards pages={kids} />
-        </Wrap>
-      )}
+      {original !== "/business-hub" && cards}
 
       {page.faqs.length > 0 && (
         <Wrap className="py-10">

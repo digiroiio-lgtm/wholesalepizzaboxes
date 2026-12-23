@@ -1,24 +1,13 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
+import { Num, num } from "@/components/Num";
 import { boxes, landedCost, origins, perContainer, ports, RATES_CHECKED, FREE_DAYS, type OriginId, type PortId } from "@/lib/landed-cost";
 import { calculatorText } from "@/lib/calculator-text";
 import { locales, type Lang } from "@/lib/i18n";
 import { actions } from "@/lib/site";
 
 const usd = (n: number, d = 0) => n.toLocaleString("en-US", { style: "currency", currency: "USD", minimumFractionDigits: d, maximumFractionDigits: d });
-const num = (s: string) => { const n = parseFloat(s.replace(/,/g, "")); return Number.isFinite(n) && n >= 0 ? n : 0; };
-
-function Num({ id, label, hint, value, onChange }: { id: string; label: string; hint?: string; value: string; onChange: (v: string) => void }) {
-  return (
-    <div>
-      <label className="label" htmlFor={id}>{label}</label>
-      <input className="field" id={id} inputMode="decimal" value={value} onChange={(e) => onChange(e.target.value)} aria-describedby={hint ? `${id}-h` : undefined} />
-      {hint && <p id={`${id}-h`} className="mt-1 text-sm text-soft">{hint}</p>}
-    </div>
-  );
-}
-
 /** `links` maps English paths to the same page in this language. */
 export function Calculator({ lang = "en", links = {} }: { lang?: Lang; links?: Record<string, string> }) {
   const t = calculatorText(lang);

@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
+import { equipmentTable } from "./equipment.ts";
 import { Marked, Renderer } from "marked";
 import { iconSvg, topicIcon, type IconName } from "./icons.ts";
 import { langOf, locales, type Lang } from "./i18n.ts";
@@ -13,7 +14,7 @@ import { slugify } from "./text.ts";
  * content/es/index.md -> /es
  */
 export type Faq = { q: string; a: string };
-export type PageType = "product" | "hub" | "guide" | "service" | "page";
+export type PageType = "product" | "hub" | "guide" | "service" | "tool" | "page";
 export type Page = {
   path: string;
   lang: Lang;
@@ -87,7 +88,7 @@ function load(file: string): Page {
     },
   });
   const url = urlOf(file);
-  const html = withPhoto(marked.parse(content, { async: false }), { path: url, translationOf: data.translationOf });
+  const html = withPhoto(marked.parse(content.replace(/^\[\[equipment:([\w,]+)\]\]$/gm, (_, groups) => equipmentTable(groups.split(","))), { async: false }), { path: url, translationOf: data.translationOf });
   return {
     order: 50, faqs: [], related: [], sources: [], label: data.h1, published: "2026-12-23", updated: "2026-12-23", type: "page",
     ...data, path: url, lang: langOf(url), html, toc,
