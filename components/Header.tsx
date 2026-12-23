@@ -1,23 +1,18 @@
 import Link from "next/link";
-import { navLinks, site } from "@/lib/data/site";
-import { TopTrustBar } from "@/components/TopTrustBar";
-import { CTAButton } from "@/components/CTAButton";
+import { nav, site } from "@/lib/site";
+import { MobileNav } from "./MobileNav";
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200 bg-white">
-      <TopTrustBar />
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 md:px-6">
-        <Link href="/" className="text-lg font-extrabold text-emerald-900">{site.name}</Link>
-        <nav className="hidden items-center gap-4 text-sm font-medium text-slate-700 lg:flex">
-          {navLinks.map((link) => (
-            <Link key={link.href} href={link.href} className="hover:text-emerald-900">{link.label}</Link>
-          ))}
+    <header className="sticky top-0 z-40 border-b border-line bg-white">
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:bg-white focus:p-3">Skip to content</a>
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 md:px-8">
+        <Link href="/" className="text-lg font-extrabold leading-none tracking-tight text-blue">{site.name}</Link>
+        <nav aria-label="Main" className="hidden items-center gap-5 text-[.95rem] font-medium lg:flex">
+          {nav.map((l) => <Link key={l.href} href={l.href} className="hover:text-blue hover:underline">{l.label}</Link>)}
+          <Link href="/get-quote" className="btn btn-red !min-h-10 !px-4">Get a quote</Link>
         </nav>
-        <div className="hidden items-center gap-3 md:flex">
-          <a href="tel:+18889362693" className="text-sm font-semibold text-slate-800">Phone: {site.phone}</a>
-          <CTAButton href="/get-quote">Get Quote</CTAButton>
-        </div>
+        <MobileNav links={[...nav, { label: "FAQ", href: "/faq" }, { label: "Contact", href: "/contact" }]} />
       </div>
     </header>
   );

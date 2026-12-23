@@ -1,27 +1,24 @@
 import Link from "next/link";
+import { footer, site } from "@/lib/site";
 
 export function Footer() {
   return (
-    <footer className="mt-10 border-t border-slate-200 bg-slate-50">
-      <div className="mx-auto grid max-w-7xl gap-6 px-4 py-10 md:grid-cols-3 md:px-6">
+    <footer className="border-t border-line bg-board">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 md:grid-cols-[1.4fr_repeat(4,1fr)] md:px-8">
         <div>
-          <h3 className="font-bold text-slate-900">Wholesale Pizza Boxes</h3>
-          <p className="mt-2 text-sm text-slate-700">Industrial B2B pizza packaging supply with nationwide delivery support.</p>
+          <p className="font-extrabold text-blue">{site.name}</p>
+          <p className="mt-2 text-sm leading-relaxed text-soft">Corrugated packaging from Türkiye and Europe, delivered to US East Coast ports.</p>
+          <p className="mt-3 text-sm"><a className="link" href={`mailto:${site.email}`}>{site.email}</a></p>
+          {site.phone && <p className="mt-1 text-sm"><a className="link" href={`tel:${site.phone.replace(/[^+\d]/g, "")}`}>{site.phone}</a></p>}
         </div>
-        <div>
-          <h4 className="font-semibold text-slate-900">Quick Links</h4>
-          <ul className="mt-2 space-y-1 text-sm text-slate-700">
-            <li><Link href="/products">Products</Link></li>
-            <li><Link href="/resources">Resources</Link></li>
-            <li><Link href="/pizza-box-manufacturer">Manufacturer</Link></li>
-            <li><Link href="/get-quote">Get Quote</Link></li>
-          </ul>
-        </div>
-        <div>
-          <h4 className="font-semibold text-slate-900">Contact</h4>
-          <p className="mt-2 text-sm text-slate-700">Phone: (888) 936-BOXES</p>
-          <p className="text-sm text-slate-700">Email: sales@wholesalepizzaboxes.com</p>
-        </div>
+        {footer.map((c) => (
+          <nav key={c.heading} aria-label={c.heading}>
+            <p className="font-bold">{c.heading}</p>
+            <ul className="mt-2 text-sm">
+              {c.links.map(([label, href]) => <li key={href}><Link href={href} className="inline-block py-1.5 text-soft hover:text-ink hover:underline">{label}</Link></li>)}
+            </ul>
+          </nav>
+        ))}
       </div>
     </footer>
   );
