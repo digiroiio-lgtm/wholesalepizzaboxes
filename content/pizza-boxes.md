@@ -6,7 +6,7 @@ title: "Pizza Boxes for Sale in Bulk | Wholesale US Supply"
 h1: "Pizza boxes for sale in bulk, by the container"
 description: "Corrugated pizza boxes from Türkiye and Europe, quoted landed at New York/New Jersey or Florida ports for US chains, distributors and importers."
 answer: "We supply corrugated pizza boxes in 8 to 20 inch sizes, plain or printed, from manufacturers in Europe and Türkiye to US East Coast ports. One 40 ft high-cube container holds roughly 39,000 sixteen-inch B-flute boxes or 74,000 in E-flute."
-children: [/custom-printed-pizza-boxes, /white-pizza-boxes, /kraft-pizza-boxes, /corrugated-pizza-boxes, /premium-pizza-boxes, /grease-resistant-pizza-boxes, /deep-dish-pizza-boxes, /pizza-slice-boxes, /private-label-pizza-boxes, /sourcing/]
+children: [/custom-printed-pizza-boxes, /white-pizza-boxes, /kraft-pizza-boxes, /corrugated-pizza-boxes, /premium-pizza-boxes, /grease-resistant-pizza-boxes, /deep-dish-pizza-boxes, /pizza-slice-boxes, /private-label-pizza-boxes, /sourcing/, /pizza-box-vendor]
 related: [/guides/pizza-box-antidumping-case, /guides/where-to-buy-pizza-boxes, /sizes, /guides/wholesale-pizza-box-buying-guide, /landed-cost-calculator, /sourcing/turkey]
 faqs:
   - q: "What is the minimum order for wholesale pizza boxes?"

@@ -16,7 +16,7 @@ export default function Page() {
       <div className="prose mt-6 max-w-3xl">
         <p>Last updated December 23, 2026.</p>
         <h2>What we collect</h2>
-        <p>When you send the quote form we receive your name, company, email, phone number if you give it, and the details of your request.</p>
+        <p>When you send the quote form we receive your name, company, email, phone number if you give it, and the details of your request. If you ask for samples, we also receive the delivery address.</p>
         <h2>Why we use it</h2>
         <p>We use it to answer you, prepare a quote and manage an order. We do not sell it.</p>
         <h2>Who processes it</h2>

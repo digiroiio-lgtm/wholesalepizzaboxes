@@ -33,7 +33,12 @@ export default async function ContentPage({ params }: Props) {
           <Breadcrumbs items={trail} />
           <h1 className="mt-5 max-w-4xl text-4xl font-extrabold leading-[1.08] md:text-5xl">{page.h1}</h1>
           <p className="mt-5 max-w-3xl text-lg leading-relaxed md:text-xl">{page.answer}</p>
-          {(page.type === "product" || page.type === "service") && <Link href="/get-quote" className="btn btn-red mt-6">Request a quote</Link>}
+          {(page.cta || page.type === "product" || page.type === "service") && (
+            <div className="mt-6 flex flex-wrap gap-3">
+              {page.cta?.href.endsWith(".xlsx") ? <a href={page.cta.href} download className="btn btn-red">{page.cta.label}</a> : <Link href={page.cta?.href ?? "/get-quote"} className="btn btn-red">{page.cta?.label ?? "Request a quote"}</Link>}
+              <Link href={page.path.startsWith("/sizes/") ? `/request-samples?size=${page.path.slice(7).replace("-", "%20")}` : "/request-samples"} className="btn btn-line">Request samples</Link>
+            </div>
+          )}
           <p className="mt-6 text-sm text-soft">Updated <time dateTime={page.updated}>{date(page.updated)}</time></p>
         </Wrap>
       </div>

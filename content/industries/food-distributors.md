@@ -7,7 +7,7 @@ title: "Wholesale Pizza Boxes for Food Distributors & Importers"
 h1: "Pizza boxes for food and packaging distributors"
 description: "Direct container supply, private label and NJ stock for US distributors selling pizza boxes to restaurants. Mix sizes and protect your margin."
 answer: "Distributors gain most from direct import because they already have the dock, the floor space and the trucks. A container of two or three fast-moving sizes under your own label replaces a layer of margin with a planning job."
-related: [/supply-program, /guides/pizza-box-antidumping-case, /private-label-pizza-boxes, /landed-cost-calculator, /ports, /guides/commodity-vs-value-added-boxes]
+related: [/pizza-box-vendor, /supply-program, /guides/pizza-box-antidumping-case, /private-label-pizza-boxes, /landed-cost-calculator, /ports, /guides/commodity-vs-value-added-boxes]
 faqs:
   - q: "Will you sell to my restaurant customers directly?"
     a: "Tell us your territory and accounts at the start and we will agree in writing who serves whom. A supply program does not work without that."

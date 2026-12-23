@@ -14,7 +14,7 @@ export default function Page() {
       <JsonLd graph={[breadcrumbSchema(trail)]} />
       <Breadcrumbs items={trail} />
       <h1 className="mt-5 text-4xl font-extrabold md:text-5xl">Request a quote</h1>
-      <p className="mt-4 max-w-2xl text-lg text-soft">Sizes, quantity and destination are enough to start.</p>
+      <p className="mt-4 max-w-2xl text-lg text-soft">Sizes, quantity and destination are enough to start. You can add samples or invite us to an annual bid in the same form.</p>
       <div className="mt-10 grid gap-12 lg:grid-cols-[1.8fr_1fr]">
         <Suspense><QuoteForm email={site.email} /></Suspense>
         <aside className="self-start border-t-4 border-kraft pt-5">

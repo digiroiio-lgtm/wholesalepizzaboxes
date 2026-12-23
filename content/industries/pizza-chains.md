@@ -7,7 +7,7 @@ title: "Pizza Box Supplier for Chains & Franchises | Direct Import"
 h1: "Pizza boxes for chains and franchise groups"
 description: "One specification, consistent print and a tested second source for multi-unit pizza chains, with direct containers or New Jersey stock."
 answer: "A chain needs the same box in every store, every week. That means one written specification, one color standard, stock near the stores and a second approved supplier. We can act as main importer or as the second source."
-related: [/supply-program, /guides/pizza-chain-packaging-spec, /backup-pizza-box-supplier, /custom-printed-pizza-boxes, /new-jersey-stock-program]
+related: [/pizza-box-vendor, /supply-program, /guides/pizza-chain-packaging-spec, /backup-pizza-box-supplier, /custom-printed-pizza-boxes, /new-jersey-stock-program]
 sources:
   - label: "Domino's investor relations: recycling partnership with WestRock, 2020"
     url: "https://ir.dominos.com/node/19391"

@@ -58,7 +58,7 @@ export function QuoteBand({ title = "Get a landed price for your boxes" }: { tit
         </div>
         <div className="flex flex-wrap gap-3">
           <Link href="/get-quote" className="btn btn-red">Request a quote</Link>
-          <Link href="/landed-cost-calculator" className="btn btn-line">Estimate it yourself</Link>
+          <Link href="/request-samples" className="btn btn-line">Request samples</Link>
         </div>
       </Wrap>
     </section>

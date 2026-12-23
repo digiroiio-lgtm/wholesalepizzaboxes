@@ -7,7 +7,7 @@ import { breadcrumbSchema, meta } from "@/lib/seo";
 export const metadata = meta({ title: "Pizza Box FAQ: Orders, Sizes, Import, Printing, Ports", description: "Answers for wholesale pizza box buyers on minimum orders, sizes, printing, food safety, US duty, freight, ports and storage.", path: "/faq" });
 const trail = [{ label: "Home", path: "/" }, { label: "FAQ", path: "/faq" }];
 const groups: [string, string[]][] = [
-  ["Ordering and price", ["/pizza-boxes", "/guides/where-to-buy-pizza-boxes", "/guides/wholesale-pizza-box-buying-guide", "/guides/pizza-box-cost", "/new-jersey-stock-program", "/backup-pizza-box-supplier", "/supply-program"]],
+  ["Ordering and price", ["/pizza-boxes", "/guides/where-to-buy-pizza-boxes", "/guides/wholesale-pizza-box-buying-guide", "/guides/pizza-box-cost", "/new-jersey-stock-program", "/backup-pizza-box-supplier", "/supply-program", "/pizza-box-vendor", "/guides/pizza-box-rfp-template"]],
   ["Sizes and board", ["/sizes", "/corrugated-pizza-boxes", "/guides/b-flute-vs-e-flute", "/guides/pizza-chain-packaging-spec"]],
   ["Printing", ["/custom-printed-pizza-boxes", "/guides/custom-printing-guide", "/private-label-pizza-boxes"]],
   ["Food safety and recycling", ["/guides/food-safety-fda-pfas", "/grease-resistant-pizza-boxes", "/guides/pizza-box-recycling"]],

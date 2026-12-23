@@ -7,7 +7,7 @@ title: "Backup Pizza Box Supplier for New York & New Jersey"
 h1: "Your backup pizza box supplier in New York and New Jersey"
 description: "Run out of pizza boxes, or a supplier missed a delivery? Keep reserve stock in New Jersey and have a second source ready before you need it."
 answer: "A backup supplier holds a small reserve of your box sizes in New Jersey and releases it when your main supplier is late or sales beat the forecast. You keep your current supplier. You add a second source that has already been tested and approved."
-related: [/supply-program, /new-jersey-stock-program, /ports/new-york-new-jersey, /industries/pizza-chains, /get-quote]
+related: [/pizza-box-vendor, /supply-program, /new-jersey-stock-program, /ports/new-york-new-jersey, /industries/pizza-chains, /get-quote]
 faqs:
   - q: "Do I have to leave my current supplier?"
     a: "No. The service is built to sit beside your existing supply. Many buyers start with the reserve and decide later whether to move regular volume."

@@ -29,6 +29,8 @@ export type Page = {
   faqs: Faq[];
   related: string[];
   sources: { label: string; url: string }[];
+  /** Main button under the answer, when it is not the quote form */
+  cta?: { label: string; href: string };
   html: string;
   toc: { id: string; text: string }[];
 };

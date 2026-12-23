@@ -7,7 +7,7 @@ title: "Pizza Box Supply Program: Second Approved Supplier"
 h1: "A long-term pizza box supply program"
 description: "A 6 to 12 month pizza box program for US distributors and chains: locked board spec, batch checks, planned containers and a second approved source."
 answer: "A supply program fixes the board specification, the sizes and a delivery calendar for 6 to 12 months. You keep your main supplier, add us as a second approved source with a small share, and raise that share when the boxes and the service have earned it."
-related: [/private-label-pizza-boxes, /new-jersey-stock-program, /guides/pizza-box-antidumping-case, /guides/pizza-chain-packaging-spec]
+related: [/pizza-box-vendor, /private-label-pizza-boxes, /new-jersey-stock-program, /guides/pizza-box-antidumping-case, /guides/pizza-chain-packaging-spec]
 faqs:
   - q: "Do I have to commit to a yearly volume?"
     a: "Not at the start. A pilot container comes first. A program with reserved capacity needs a forecast and a minimum, which we set after the pilot."

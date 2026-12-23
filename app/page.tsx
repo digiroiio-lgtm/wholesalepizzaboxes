@@ -80,6 +80,24 @@ export default function Home() {
         </Wrap>
       </section>
 
+      <section className="on-dark bg-night text-white">
+        <Wrap className="grid gap-10 py-14 md:grid-cols-2 md:gap-14 md:py-20">
+          <div>
+            <h2 className="text-3xl font-extrabold">Comparing vendors this year?</h2>
+            <p className="mt-3 leading-relaxed text-white/80">Invite us to your annual bid as a main or alternate vendor. No RFP document yet? Start with our free Excel template.</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link href="/pizza-box-vendor" className="btn btn-red">Add us to your bid</Link>
+              <Link href="/guides/pizza-box-rfp-template" className="btn btn-line">Get the RFP template</Link>
+            </div>
+          </div>
+          <div>
+            <h2 className="text-3xl font-extrabold">Test the box first</h2>
+            <p className="mt-3 leading-relaxed text-white/80">Choose sizes, board and print. Fold them, fill them and send them on a real delivery before you talk about volume.</p>
+            <Link href="/request-samples" className="btn btn-line mt-6">Request samples</Link>
+          </div>
+        </Wrap>
+      </section>
+
       <Wrap className="py-14 md:py-20">
         <h2 className="mb-6 text-3xl font-extrabold md:text-4xl">Boxes we supply</h2>
         <PageList pages={pick("/custom-printed-pizza-boxes", "/corrugated-pizza-boxes", "/white-pizza-boxes", "/kraft-pizza-boxes", "/private-label-pizza-boxes", "/produce-boxes", "/seedling-boxes", "/wholesale-paper")} />

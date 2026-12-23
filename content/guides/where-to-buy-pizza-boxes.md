@@ -7,7 +7,7 @@ title: "Where to Buy Pizza Boxes in Bulk: 5 Options Compared"
 h1: "Where to buy cardboard pizza boxes in bulk"
 description: "Amazon, Walmart, restaurant supply stores, local distributors or a direct container: where to buy cardboard pizza boxes for the quantity you need."
 answer: "Buy cardboard pizza boxes from a marketplace if you need under 100, from a restaurant supply store or local distributor if you use a few thousand a month, and by the container if you use tens of thousands. The right place depends on volume more than on the seller."
-related: [/guides/pizza-box-cost, /industries/independent-pizzerias, /new-jersey-stock-program, /pizza-boxes]
+related: [/guides/pizza-box-rfp-template, /guides/pizza-box-cost, /industries/independent-pizzerias, /new-jersey-stock-program, /pizza-boxes]
 sources:
   - label: "WebstaurantStore: 12 in. white pizza box, bulk pack"
     url: "https://argo.webstaurantstore.com/choice-12-x-12-x-2-white-corrugated-plain-pizza-box-bulk-pack-bundle/245CPB12150WBULK.html"

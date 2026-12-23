@@ -14,8 +14,9 @@ export const nav = [
   { label: "Sizes", href: "/sizes" },
   { label: "Other boxes", href: "/corrugated-boxes" },
   { label: "Ports & delivery", href: "/ports" },
+  { label: "Samples", href: "/request-samples" },
   { label: "Guides", href: "/guides" },
-  { label: "Cost calculator", href: "/landed-cost-calculator" },
+  { label: "Calculator", href: "/landed-cost-calculator" },
 ];
 
 export const footer = [
@@ -23,9 +24,9 @@ export const footer = [
     ["Pizza boxes", "/pizza-boxes"], ["Custom printed", "/custom-printed-pizza-boxes"], ["Private label", "/private-label-pizza-boxes"],
     ["Produce boxes", "/produce-boxes"], ["Seedling boxes", "/seedling-boxes"], ["A-box / RSC cartons", "/rsc-boxes"], ["Wholesale paper", "/wholesale-paper"] ] },
   { heading: "Supply", links: [
-    ["Supply program", "/supply-program"], ["Made in Europe", "/sourcing/europe"], ["Made in Türkiye", "/sourcing/turkey"], ["US ports compared", "/ports"],
+    ["Vendor for RFPs", "/pizza-box-vendor"], ["Supply program", "/supply-program"], ["Made in Europe", "/sourcing/europe"], ["Made in Türkiye", "/sourcing/turkey"], ["US ports compared", "/ports"],
     ["New Jersey stock program", "/new-jersey-stock-program"], ["Backup supplier", "/backup-pizza-box-supplier"], ["Landed cost calculator", "/landed-cost-calculator"] ] },
   { heading: "Learn", links: [
-    ["Buying guides", "/guides"], ["Box sizes", "/sizes"], ["Antidumping case", "/guides/pizza-box-antidumping-case"], ["Comparisons", "/compare"], ["Who we supply", "/industries"], ["FAQ", "/faq"] ] },
-  { heading: "Company", links: [["About", "/about"], ["Contact", "/contact"], ["Request a quote", "/get-quote"], ["Privacy", "/privacy"]] },
+    ["Buying guides", "/guides"], ["Box sizes", "/sizes"], ["Antidumping case", "/guides/pizza-box-antidumping-case"], ["RFP template", "/guides/pizza-box-rfp-template"], ["Comparisons", "/compare"], ["Who we supply", "/industries"], ["FAQ", "/faq"] ] },
+  { heading: "Company", links: [["About", "/about"], ["Contact", "/contact"], ["Request a quote", "/get-quote"], ["Request samples", "/request-samples"], ["Privacy", "/privacy"]] },
 ] as { heading: string; links: [string, string][] }[];

@@ -1,7 +1,7 @@
 /** Checks content rules that search engines and visitors notice. Run: npm run check:seo */
 import { allPages, childrenOf } from "../lib/content.ts";
 
-const fixed = ["/", "/landed-cost-calculator", "/get-quote", "/faq", "/about", "/contact", "/privacy"];
+const fixed = ["/", "/landed-cost-calculator", "/get-quote", "/request-samples", "/pizza-box-rfp-template.xlsx", "/faq", "/about", "/contact", "/privacy"];
 const pages = allPages();
 const known = new Set([...fixed, ...pages.map((p) => p.path)]);
 const errors: string[] = [];
@@ -24,7 +24,7 @@ for (const p of pages) {
     if (questions.has(f.q)) err(`question "${f.q}" is also on ${questions.get(f.q)}`);
     questions.set(f.q, p.path);
   }
-  const links = [...p.html.matchAll(/href="(\/[^"#]*)/g)].map((m) => m[1]);
+  const links = [...p.html.matchAll(/href="(\/[^"#?]*)/g)].map((m) => m[1]);
   for (const l of [...links, ...p.related, ...(p.parent ? [p.parent] : [])]) if (!known.has(l)) err(`links to missing page ${l}`);
   if (p.parent && !reachable.has(p.path)) err(`is not listed on its parent ${p.parent}`);
 }

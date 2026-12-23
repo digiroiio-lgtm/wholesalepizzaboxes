@@ -14,7 +14,7 @@ export default function Page() {
       <Breadcrumbs items={trail} />
       <h1 className="mt-5 text-4xl font-extrabold md:text-5xl">Contact</h1>
       <div className="prose mt-6 max-w-3xl">
-        <p>For prices, the <Link href="/get-quote">quote form</Link> is fastest because it asks for what we need to answer.</p>
+        <p>For prices, the <Link href="/get-quote">quote form</Link> is fastest because it asks for what we need to answer. You can also <Link href="/request-samples">request samples</Link> or <Link href="/get-quote?type=bid">invite us to bid</Link>.</p>
         <p>For anything else, email <a href={`mailto:${site.email}`}>{site.email}</a>.{site.phone && <> Phone: <a href={`tel:${site.phone.replace(/[^+\d]/g, "")}`}>{site.phone}</a>.</>}</p>
         <h2>Useful attachments</h2>
         <ul>

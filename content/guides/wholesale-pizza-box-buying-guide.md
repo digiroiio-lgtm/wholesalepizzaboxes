@@ -7,7 +7,7 @@ title: "Wholesale Pizza Box Buying Guide: 7 Steps for 2027"
 h1: "How to buy pizza boxes wholesale: a seven-step guide"
 description: "Seven steps to buying pizza boxes wholesale or by the container: forecast, spec, samples, quotes, landed cost, contract and reorder timing."
 answer: "To buy pizza boxes wholesale, forecast use by size, fix one written specification, test samples with hot pizza, compare quotes on landed cost per box, and reorder before stock falls below lead time plus a safety buffer."
-related: [/guides/pizza-chain-packaging-spec, /guides/pizza-box-cost, /guides/importing-pizza-boxes-to-the-us, /landed-cost-calculator]
+related: [/guides/pizza-box-rfp-template, /guides/pizza-chain-packaging-spec, /guides/pizza-box-cost, /guides/importing-pizza-boxes-to-the-us, /landed-cost-calculator]
 faqs:
   - q: "How many pizza boxes should I order at once?"
     a: "Enough to cover lead time plus a buffer, without passing six months of use. If a container is more than six months of stock, buy domestically or use a pallet call-off program."
